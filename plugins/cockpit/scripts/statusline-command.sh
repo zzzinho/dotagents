@@ -86,6 +86,7 @@ fi
 
 # Model
 model_name=$(echo "$input" | jq -r '.model.display_name // empty')
+effort=$(echo "$input" | jq -r '.effort.level // empty')
 
 # Context usage
 used_pct=$(echo "$input" | jq -r '.context_window.used_percentage // empty')
@@ -146,11 +147,12 @@ append_line3() {
 
 # Session
 if [ -n "$session_label" ]; then
-  append_line1 "$(printf '%b' "🏷️  ${CYAN}${BOLD}${session_label}${RESET}")"
+  append_line1 "$(printf '%b' "${CYAN}${BOLD}${session_label}${RESET}")"
 fi
 
-# Model + context size
+# Model + effort + context size
 if [ -n "$model_name" ]; then
+  [ -n "$effort" ] && model_name="${model_name}${RESET} ${YELLOW}${effort}"
   if [ -n "$ctx_max" ]; then
     ctx_size=$(fmt_ctx_size "$ctx_max")
     append_line1 "$(printf '%b' "🤖 ${MAGENTA}${BOLD}${model_name}${RESET} ${DIM}(${ctx_size} context)${RESET}")"
@@ -171,8 +173,8 @@ if [ -n "$used_pct" ]; then
   fi
   bar=$(make_block_bar "$used_int" 20 "$ctx_color")
   if [ -n "$ctx_used" ] && [ -n "$ctx_max" ]; then
-    used_label="$(fmt_k "$ctx_used")/$(fmt_k "$ctx_max")"
-    append_line1 "$(printf '%b' "${bar} ${DIM}${used_label} (${used_int}%)${RESET}")"
+    used_label="$(fmt_k "$ctx_used")/$(fmt_ctx_size "$ctx_max")"
+    append_line1 "$(printf '%b' "${bar} ${DIM}${used_label}${RESET}")"
   else
     append_line1 "$(printf '%b' "${bar} ${DIM}${used_int}%${RESET}")"
   fi
@@ -181,7 +183,7 @@ fi
 # Working directory
 if [ -n "$cwd" ]; then
   short_cwd=$(echo "$cwd" | sed "s|$HOME|~|")
-  append_line1 "$(printf '%b' "📔 ${YELLOW}${short_cwd}${RESET}")"
+  append_line1 "$(printf '%b' "${YELLOW}${short_cwd}${RESET}")"
 fi
 
 # Git branch + code changes
@@ -225,12 +227,12 @@ if [ -n "$seven_d" ]; then
     seven_color="$GREEN"
   fi
   bar=$(make_block_bar "$seven_int" 12 "$seven_color")
-  append_line2 "$(printf '%b' "🗓️  ${CYAN}7d${RESET} ${bar} ${seven_color}${seven_int}%${RESET}")"
+  append_line2 "$(printf '%b' "${CYAN}7d${RESET} ${bar} ${seven_color}${seven_int}%${RESET}")"
 fi
 
 # Cost
 if [ -n "$total_cost" ]; then
-  append_line2 "$(printf '%b' "💰 ${CYAN}Cost${RESET} ${YELLOW}\$$(printf '%.2f' "$total_cost")${RESET}")"
+  append_line2 "$(printf '%b' "${CYAN}Cost${RESET} ${YELLOW}\$$(printf '%.2f' "$total_cost")${RESET}")"
 fi
 
 # --- Line 3: Prompt cache ---
@@ -258,14 +260,14 @@ if [ -n "$pc_hit" ]; then
   else
     hit_color="$RED"
   fi
-  append_line3 "$(printf '%b' "🎯 ${CYAN}Hit${RESET} ${hit_color}${pc_hit}%${RESET}")"
+  append_line3 "$(printf '%b' "${CYAN}Hit${RESET} ${hit_color}${pc_hit}%${RESET}")"
 fi
 
 # Misses + last cause
 if [ -n "$pc_misses" ] && [ "$pc_misses" -gt 0 ]; then
   cause=""
   [ -n "$pc_cause" ] && cause=" ${DIM}(${pc_cause})${RESET}"
-  append_line3 "$(printf '%b' "⚠️  ${CYAN}Miss${RESET} ${RED}${pc_misses}${RESET}${cause}")"
+  append_line3 "$(printf '%b' "${CYAN}Miss${RESET} ${RED}${pc_misses}${RESET}${cause}")"
 fi
 
 # Output: non-empty lines, newline-separated
