@@ -7,6 +7,10 @@
       "opus",
       "sonnet",
       "haiku"
+    ],
+    "critics": [
+      "opus",
+      "sonnet"
     ]
   },
   "efforts": [
@@ -82,6 +86,11 @@
       "role": "no-comments reviewer",
       "models": "default",
       "skill": "no-comments"
+    },
+    {
+      "role": "push-back critics",
+      "models": "critics",
+      "skill": "push-back"
     }
   ]
 }

@@ -16,3 +16,7 @@ architect, deslop, swarm, arena, blast-radius, correct, why, tdd, benchmark-chec
 - 다른 도구용 안내, `pstack-models.md` 의존, `unslop`·`how`·playbook 참조를 걷어냈다.
 - architect 에 타입·경계·도메인 모델링 원칙을 두 문장으로 넣었다.
 - swarm·arena 에 코끼리-금붕어 역할 구분을 넣었다 (근거: google/elephant-goldfish-model). 금붕어(워커·후보·판정자)는 `model: "opus"`, `effort: "medium"` 으로 띄운다. 결론 숨기기는 판단 역할 금붕어에만 적용한다. arena 판정자를 다른 계열 모델로 두던 규칙은 지웠다.
+
+## 새로 더한 스킬
+
+- push-back: 원본에 없다. 사용자가 한 말을 opus 와 sonnet 비평가가 따로 비평하고 종합한다. 모델 역할 `push-back critics` 를 `models.json`, `setup-zstack/scripts/sheet.awk`, setup-zstack 시트 예시에 함께 더했다.

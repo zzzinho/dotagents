@@ -23,9 +23,11 @@ function sheet_roles(roles, panel,    n) {
   roles[++n] = "interrogate reviewers"
   roles[++n] = "thermos reviewers"
   roles[++n] = "no-comments reviewer"
+  roles[++n] = "push-back critics"
   panel["arena runners"] = 1
   panel["arena cross-judge pool"] = 1
   panel["interrogate reviewers"] = 1
+  panel["push-back critics"] = 1
   SHEET_EFFORT["low"] = 1
   SHEET_EFFORT["medium"] = 1
   SHEET_EFFORT["high"] = 1
