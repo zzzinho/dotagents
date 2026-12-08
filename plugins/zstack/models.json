@@ -1,0 +1,87 @@
+{
+  "tiers": {
+    "default": "opus",
+    "strongest": "opus",
+    "worker": "sonnet",
+    "panel": [
+      "opus",
+      "sonnet",
+      "haiku"
+    ]
+  },
+  "efforts": [
+    "low",
+    "medium",
+    "high",
+    "xhigh",
+    "max"
+  ],
+  "defaultEffort": "session",
+  "available": [
+    "opus",
+    "sonnet",
+    "haiku"
+  ],
+  "roles": [
+    {
+      "role": "feature, refactoring",
+      "models": "worker",
+      "skill": "zzzinho-mode"
+    },
+    {
+      "role": "bug-fix",
+      "models": "default",
+      "skill": "zzzinho-mode"
+    },
+    {
+      "role": "perf-issue",
+      "models": "default",
+      "skill": "zzzinho-mode"
+    },
+    {
+      "role": "hillclimb",
+      "models": "default",
+      "skill": "zzzinho-mode"
+    },
+    {
+      "role": "judgment and prose",
+      "models": "default",
+      "skill": "zzzinho-mode"
+    },
+    {
+      "role": "strongest judgment",
+      "models": "strongest",
+      "skill": "zzzinho-mode"
+    },
+    {
+      "role": "arena runners",
+      "models": "panel",
+      "skill": "arena"
+    },
+    {
+      "role": "arena cross-judge pool",
+      "models": "panel",
+      "skill": "arena"
+    },
+    {
+      "role": "swarm workers",
+      "models": "default",
+      "skill": "swarm"
+    },
+    {
+      "role": "interrogate reviewers",
+      "models": "panel",
+      "skill": "interrogate"
+    },
+    {
+      "role": "thermos reviewers",
+      "models": "default",
+      "skill": "thermos"
+    },
+    {
+      "role": "no-comments reviewer",
+      "models": "default",
+      "skill": "no-comments"
+    }
+  ]
+}

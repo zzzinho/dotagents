@@ -5,7 +5,8 @@
 | 플러그인 | 내용 |
 |---|---|
 | `agents` | 서브에이전트 (Go, Swift, 디자인 doc, Dockerfile, k8s infra/ops) |
-| `vault` | `~/vault` 에 검증한 지식을 저장하는 스킬 |
+| `vault` | `~/vault` 에 검증한 지식을 저장하는 스킬·에이전트 |
+| `zstack` | pstack(Lauren Tan)을 한국어로 옮긴 작업 스킬·에이전트 묶음 (`zzzinho-mode` 라우팅, 설계·병렬 실행·검증·리뷰) |
 | `cockpit` | 3줄 statusline 스크립트: 세션·컨텍스트·git / rate limit·비용 / 프롬프트 캐시 (`jq` 필요) |
 
 ## 설치
