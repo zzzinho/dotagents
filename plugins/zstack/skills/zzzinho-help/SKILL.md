@@ -67,6 +67,7 @@ zstack 에 대한 사용자의 질문에 답하고, 그대로 보낼 수 있는 
 | 한 브리프로 여러 번 시도해 가장 좋은 것으로 합치기 | [`/arena`](../arena/SKILL.md) |
 | 조각마다 병렬 검사를 돌리거나 워커끼리 경주시키기 | [`/swarm`](../swarm/SKILL.md) |
 | 여러 모델이 diff 를 리뷰하고 깨뜨려 보게 하기 | [`/interrogate`](../interrogate/SKILL.md) |
+| 내 주장·계획·결정을 opus 와 sonnet 이 따로 비평하고 종합해 듣기 | [`/push-back`](../push-back/SKILL.md) |
 | 싼 로컬 테스트가 있을 때 테스트 먼저 버그 고치기 | [`/tdd`](../tdd/SKILL.md) |
 | `.ts` 나 `.tsx` 작업에 TypeScript 규칙 적용하기 | [`/typescript-best-practices`](../typescript-best-practices/SKILL.md) |
 | 주석을 쓰지 않은 리뷰어로 리뷰 전에 주석 걷어내기 | [`/no-comments`](../no-comments/SKILL.md) |
@@ -94,7 +95,7 @@ zstack 에 대한 사용자의 질문에 답하고, 그대로 보낼 수 있는 
 
 - `/how` 는 코드가 무엇을 하는지 설명한다. `/why` 는 이유를 설명한다. `/teach` 는 둘 중 하나나 둘 다를 실행하고 결과를 쉽게 설명한다.
 - `/arena` 는 모든 워커에게 같은 브리프를 주고 가장 좋은 부분을 합친다. `/swarm` 은 작업을 조각이나 경주로 나누고 보고서 하나를 돌려준다.
-- `/interrogate` 는 diff 를 리뷰한다. `/blast-radius` 는 diff 밖의 파손을 찾고 변경을 안전하게 만드는 사실 하나를 증명한다.
+- `/interrogate` 는 diff 를 리뷰하고 실행으로 증명된 지적만 남긴다. `/push-back` 은 코드가 아니라 사용자가 한 말을 비평한다. `/blast-radius` 는 diff 밖의 파손을 찾고 변경을 안전하게 만드는 사실 하나를 증명한다.
 - `/recall` 은 최근 채팅들에 걸친 맥락을 다시 세운다. `/ketchup` 은 사용자의 마지막 메시지 이후 이 채팅만 다룬다. 특정 채팅이나 branch 하나를 이어받는 것은 Session pickup 플레이북이다.
 - `/figure-it-out` 은 엄밀한 실행 하나를 설계한다. Autonomous run 플레이북은 작업 하나를 종료 조건까지 몰고 간다.
 - `/correct` 는 반복되는 에이전트 실수에서 출발해 수정을 코드로 박는다. `/no-prose` 는 기존 문서, 규칙, 스킬을 위에서부터 감사하고 블라인드 ablation 을 통과하지 못한 글을 지운다.

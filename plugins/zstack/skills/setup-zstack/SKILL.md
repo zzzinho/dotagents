@@ -29,7 +29,7 @@ description: zstack 이 역할별로 쓸 모델을 설정한다. 쓸 수 있는 
 
 ### 3. 대응시키고 확인받기
 
-모든 역할을 현재 모델과 함께 보여 주고, 찾은 목록에 없는 실제 slug 는 선택이 필요하다고 표시한다. 2단계에서 지우거나 고친 줄도 모두 보여 준다. 그대로 받을지, 특정 역할을 바꿀지 묻고, 선택지로 찾은 모델과 `inherit-parent`, `auto` 를 준다. 자유 입력보다 `AskUserQuestion` 을 쓴다. 패널 역할(arena runners, interrogate reviewers)의 값은 목록이고, 별칭 항목까지 포함해 항목마다 서브에이전트가 하나씩 돈다. 그래서 목록 길이가 개수를 정한다. `arena cross-judge pool` 도 목록이지만 Arena 는 판정자를 하나만 돌린다. 부모와 다른 계열의 값만 목록 순서대로 시도하므로 선호 순으로 놓는다. `inherit-parent` 나 `auto` 값은 판정하지 않는다. `swarm workers` 는 경주나 비교가 갈래마다 다른 모델을 정하지 않는 한 모든 워커의 기본 모델이다.
+모든 역할을 현재 모델과 함께 보여 주고, 찾은 목록에 없는 실제 slug 는 선택이 필요하다고 표시한다. 2단계에서 지우거나 고친 줄도 모두 보여 준다. 그대로 받을지, 특정 역할을 바꿀지 묻고, 선택지로 찾은 모델과 `inherit-parent`, `auto` 를 준다. 자유 입력보다 `AskUserQuestion` 을 쓴다. 패널 역할(arena runners, interrogate reviewers, push-back critics)의 값은 목록이고, 별칭 항목까지 포함해 항목마다 서브에이전트가 하나씩 돈다. 그래서 목록 길이가 개수를 정한다. `arena cross-judge pool` 도 목록이지만 Arena 는 판정자를 하나만 돌린다. 부모와 다른 계열의 값만 목록 순서대로 시도하므로 선호 순으로 놓는다. `inherit-parent` 나 `auto` 값은 판정하지 않는다. `swarm workers` 는 경주나 비교가 갈래마다 다른 모델을 정하지 않는 한 모든 워커의 기본 모델이다.
 
 다음으로 기본 reasoning effort, 곧 `default effort` 줄을 묻는다. 부모 세션의 effort 를 따르는 `session` 이거나 [Models](#models) 에 있는 수준 중 하나다. 거기 적힌 기본값에서 시작한다. 접미사가 없는 역할 값은 모두 이 수준으로 돈다. 그다음 다른 수준으로 돌릴 역할이 있는지 묻는다. 역할 값은 `<slug> @xhigh` 처럼 slug 뒤에 수준을 붙일 수 있고, 패널 항목은 `<slug> @xhigh, <slug> @max` 처럼 항목마다 따로 붙인다. 각 수준은 dispatch 의 effort 로 넘어가므로 세션을 바꾸지 않아도 선택이 유지된다. 기본 effort 면 접미사를 붙이지 않는다.
 
@@ -62,6 +62,7 @@ swarm workers: opus
 interrogate reviewers: opus, sonnet, haiku
 thermos reviewers: opus
 no-comments reviewer: opus
+push-back critics: opus, sonnet
 
 default effort: session
 session hook: on
