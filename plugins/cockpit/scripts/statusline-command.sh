@@ -59,6 +59,11 @@ fmt_hm() {
   date -r "$1" '+%H:%M' 2>/dev/null || date -d "@$1" '+%H:%M' 2>/dev/null
 }
 
+# Weekday + time, for resets that can be days away
+fmt_dhm() {
+  date -r "$1" '+%a %H:%M' 2>/dev/null || date -d "@$1" '+%a %H:%M' 2>/dev/null
+}
+
 # Session name or ID
 session_name=$(echo "$input" | jq -r '.session_name // empty')
 session_id=$(echo "$input" | jq -r '.session_id // empty')
@@ -104,6 +109,7 @@ total_cost=$(echo "$input" | jq -r '.cost.total_cost_usd // empty')
 five_h=$(echo "$input" | jq -r '.rate_limits.five_hour.used_percentage // empty')
 five_h_resets=$(echo "$input" | jq -r '.rate_limits.five_hour.resets_at // empty')
 seven_d=$(echo "$input" | jq -r '.rate_limits.seven_day.used_percentage // empty')
+seven_d_resets=$(echo "$input" | jq -r '.rate_limits.seven_day.resets_at // empty')
 
 # Prompt cache (warm/caching_observed are booleans, so `// empty` would drop false)
 pc_observed=$(echo "$input" | jq -r '.prompt_cache.caching_observed')
@@ -227,7 +233,12 @@ if [ -n "$seven_d" ]; then
     seven_color="$GREEN"
   fi
   bar=$(make_block_bar "$seven_int" 12 "$seven_color")
-  append_line2 "$(printf '%b' "${CYAN}7d${RESET} ${bar} ${seven_color}${seven_int}%${RESET}")"
+  reset_label=""
+  if [ -n "$seven_d_resets" ]; then
+    reset_ts=$(fmt_dhm "$seven_d_resets")
+    [ -n "$reset_ts" ] && reset_label=" ${DIM}→${reset_ts}${RESET}"
+  fi
+  append_line2 "$(printf '%b' "${CYAN}7d${RESET} ${bar} ${seven_color}${seven_int}%${RESET}${reset_label}")"
 fi
 
 # Cost
