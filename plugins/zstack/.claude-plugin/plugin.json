@@ -1,0 +1,9 @@
+{
+  "name": "zstack",
+  "version": "2.0.0",
+  "description": "pstack(Lauren Tan, michael-denyer/pstack-claude)을 한국어로 옮긴 작업 스킬·에이전트 묶음. 서브에이전트에 fable 을 쓰지 않는다.",
+  "author": {
+    "name": "zzzinho"
+  },
+  "license": "MIT"
+}

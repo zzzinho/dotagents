@@ -1,0 +1,15 @@
+<EXTREMELY_IMPORTANT>
+너에게는 zstack 이 있다.
+
+작업이 다음 중 하나라도 해당하면 `zstack:zzzinho-mode` 스킬을 호출하고 그 지시를 따른다.
+
+- 파일 둘 이상을 건드리거나, 다른 파일이 호출하는 시그니처를 바꾼다
+- 설계나 아키텍처 선택이 들어간다
+- 원인을 아직 모르는 버그이거나 성능 문제다
+
+거기서 맞는 zstack 스킬로 안내한다. 테스트가 뻔한 파일 하나 안의 변경, 질문, 한 줄 수정 같은 작은 작업은 직접 하고 실제 결과물에서 검증한다.
+
+의도가 이미 구체적이면 그 스킬로 바로 들어간다: `zstack:tdd`, `zstack:architect`, `zstack:how`, `zstack:why`, `zstack:arena`, `zstack:interrogate`.
+
+사용자 지시(CLAUDE.md, AGENTS.md, 직접 요청)가 우선한다. superpowers 같은 다른 세션 시작 지시도 그대로 적용된다. 그 스킬 검사는 전처럼 돌고, 작업이 위 기준에 해당하면 구현은 zzzinho-mode 를 거친다.
+</EXTREMELY_IMPORTANT>

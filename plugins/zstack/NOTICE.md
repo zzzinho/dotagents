@@ -1,0 +1,18 @@
+# NOTICE
+
+이 플러그인은 [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude) 의 `plugins/pstack/` 을 가져와 한국어로 옮기고 고친 것이다. 원본은 Lauren Tan(poteto) 의 [pstack](https://github.com/cursor/plugins/tree/main/pstack) 이다. 라이선스는 MIT 이고 원문은 `LICENSE` 에 있다.
+
+## 고친 내용
+
+- 이름: pstack → zstack, poteto-mode → zzzinho-mode, poteto-help → zzzinho-help, poteto-agent → zzzinho-agent, setup-pstack → setup-zstack, `pstack-models.md` → `zstack-models.md`, `PSTACK_*` 환경 변수 → `ZSTACK_*`.
+- 모델: 서브에이전트에 fable 을 쓰지 않는다. `strongest` 등급은 opus, `panel` 은 opus·sonnet·haiku 다.
+- Claude Code 전용으로 줄였다. 다른 런타임(Codex, Copilot, Muse, Antigravity, Vibe, Pi, OMP, Grok, Kimi, MiniMax, OpenCode 등)용 파일·hook·매핑 문서와 안내를 지웠다. Pi 용 `lib/` 도 지웠다.
+- 문서는 한국어로 옮겼다. `skills/statechart/scripts/test/**/report.md` 는 테스트 기대값이라 영어 그대로 둔다.
+
+## 사용자가 다듬은 스킬
+
+architect, deslop, swarm, arena, blast-radius, correct, why, tdd, benchmark-checklist 는 원본이 아니라 사용자가 다듬은 판을 옮겼다.
+
+- 다른 도구용 안내, `pstack-models.md` 의존, `unslop`·`how`·playbook 참조를 걷어냈다.
+- architect 에 타입·경계·도메인 모델링 원칙을 두 문장으로 넣었다.
+- swarm·arena 에 코끼리-금붕어 역할 구분을 넣었다 (근거: google/elephant-goldfish-model). 금붕어(워커·후보·판정자)는 `model: "opus"`, `effort: "medium"` 으로 띄운다. 결론 숨기기는 판단 역할 금붕어에만 적용한다. arena 판정자를 다른 계열 모델로 두던 규칙은 지웠다.

@@ -20,9 +20,15 @@
     },
     {
       "name": "vault",
-      "description": "검증한 사실만 골라 ~/vault 에 마크다운으로 저장·갱신하는 스킬",
+      "description": "검증한 사실만 골라 ~/vault 에 마크다운으로 저장·갱신하는 스킬과 vault-writer 에이전트",
       "source": "./plugins/vault",
       "category": "productivity"
+    },
+    {
+      "name": "zstack",
+      "description": "pstack(Lauren Tan)을 한국어로 옮긴 작업 스킬·에이전트 묶음. zzzinho-mode 라우팅, 설계·병렬 실행·검증·리뷰 스킬. 서브에이전트에 fable 을 쓰지 않는다.",
+      "source": "./plugins/zstack",
+      "category": "development"
     }
   ]
 }
