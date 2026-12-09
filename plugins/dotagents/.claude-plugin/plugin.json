@@ -1,0 +1,9 @@
+{
+  "name": "dotagents",
+  "version": "1.0.0",
+  "description": "다른 세션에서 dotagents 플러그인 수정을 맡기면 worktree 에서 고치고 검증해 main 에 바로 올리는 스킬",
+  "author": {
+    "name": "zzzinho"
+  },
+  "license": "MIT"
+}

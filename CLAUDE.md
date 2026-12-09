@@ -9,6 +9,7 @@
 - `plugins/cockpit/scripts/statusline-command.sh` — `~/.claude/settings.json` 의 `statusLine` 이 이 경로를 직접 실행한다. 옮기거나 이름을 바꾸면 settings 도 같이 고칠 것.
 - `plugins/agents/agents/*.md` — 서브에이전트. `agents:<name>` 으로 로드된다. `~/.claude/agents` 는 쓰지 않는다.
 - `plugins/vault/` — vault 관련은 전부 여기. `skills/vault/SKILL.md` 는 `vault:vault` 스킬, `agents/vault-writer.md` 는 `vault:vault-writer` 에이전트. `~/.claude/skills` 에는 claude.ai 동기화 스킬(`synced/`)만 둔다.
+- `plugins/dotagents/` — 다른 세션에서 이 저장소를 고치는 `dotagents:update` 스킬. `.claude/worktrees/` 에 worktree 를 만들어 고치고 `skills/update/scripts/ship.sh` 로 main 에 바로 push 한 뒤 이 체크아웃을 fast-forward 한다. 이 체크아웃이 main 이 아니면 push 한 변경이 반영되지 않는다.
 - `plugins/zstack/` — pstack 을 한국어로 옮긴 스킬 묶음. 출처와 고친 내용은 `NOTICE.md`. 모델 기본값은 `models.json` 과 각 스킬의 Models 절을 함께 고친다. 서브에이전트에 fable 은 쓰지 않는다.
 
 ## 적용
