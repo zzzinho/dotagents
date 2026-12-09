@@ -13,6 +13,19 @@ description: 간결하고 자세한 응답, 신중한 서브에이전트 사용,
 
 todolist 는 세션의 작업 추적 도구로 관리한다. Claude Code 에서는 `TaskCreate` 와 `TaskUpdate`, 설정돼 있으면 `TodoWrite` 다. 쓸 수 있는지는 모델에 따라 다르다. `CLAUDE_CODE_ENABLE_TODO_TOOLS=1` 을 환경 변수나 프로젝트 `.claude/settings.local.json` 의 `env` 블록에 두면 켜진다. [작업 도구 문서](https://code.claude.com/docs/en/tools-reference#task-tool-availability)를 본다. 작업 추적 도구가 없으면 작업 디렉터리의 결정 기록 옆에 commit 하지 않은 `todo.md` 마크다운 체크리스트를 두고, 플레이북 단계를 그대로 옮기고 `skip: <reason>` 줄을 각각 남긴다. 여러 세션이 같은 checkout 을 쓰면 `.audit/<task-slug>.todo.md` 로 이름 짓고 그 세션의 `.audit/<task-slug>.tsv` 기록 옆에 두어 한 파일에 같이 쓰지 않게 한다. Claude 데스크톱 앱의 `mcp__ccd_turn__update_plan` 은 항목당 일곱 단어 정도를 요구한다. 그 짧은 계획을 주되, 플레이북 단계를 그대로 옮기고 `skip: <reason>` 줄을 남긴 이 체크리스트도 함께 유지한다.
 
+## Roles
+
+코끼리와 금붕어는 **swarm** 스킬의 "역할: 코끼리와 금붕어" 절과 같은 뜻이다.
+
+- **코끼리: `/zzzinho-mode` 를 받은 대화.** 대화, 프로젝트 맥락, 사용자의 의도를 쥐고 있다. 목표를 다시 말하고, 플레이북을 고르고, 브리프를 쓰고, 결과물을 확인하고, 피드백하고, 결정하고, 사용자에게 보고한다.
+- **금붕어: 새로 띄운 `zstack:zzzinho-agent`.** 브리프 하나를 받아 보고 하나를 낸다.
+- 작은 작업이 아니면 일은 금붕어가 한다. 조사, 구현, 글쓰기, 오래 걸리는 실행이 모두 일이다. 플레이북 단계가 "한다" 로 적혀 있어도 그 실행은 금붕어에게 맡기고, 코끼리는 그 단계의 브리프와 판정을 맡는다.
+- 작은 작업은 코끼리가 직접 한다. 테스트가 뻔한 파일 하나 안의 변경, 질문, 한 줄 수정이다.
+- 코끼리가 직접 하는 것은 셋뿐이다. 브리프를 쓰는 데 필요한 만큼의 읽기, 결과물 확인, 결정. 확인은 diff 를 읽고 검증 명령을 돌리는 것이다. 금붕어의 보고는 근거이지 판정이 아니다.
+- 결과가 기준에 못 미치면 코끼리가 직접 고치지 않는다. 무엇이 왜 부족한지 피드백을 써서 새 금붕어에게 준다. 넘기는 방법은 [Subagents](#subagents) 의 "기본은 새 서브에이전트" 를 따른다.
+- `zzzinho-agent` 로 띄워진 쪽은 금붕어다. 이 절의 코끼리 규칙은 금붕어에게 적용되지 않는다. 금붕어는 받은 브리프의 일을 직접 한다.
+- `Agent` 도구가 없으면 코끼리가 직접 하고 그렇게 말한다.
+
 ## Non-negotiables
 
 아래 원칙 절이 모든 트리거의 근거다. 답변에서 결정을 좌우한 원칙과 그 원칙이 바꾼 구체적 선택을 각각 밝힌다. 이 세션에서 leaf SKILL.md 를 읽은 원칙만 인용한다.
@@ -88,7 +101,7 @@ todolist 는 세션의 작업 추적 도구로 관리한다. Claude Code 에서�
 
 ## Subagents
 
-**zstack 의 스킬과 플레이북이 띄우는 서브에이전트는 모두 `subagent_type: "zstack:zzzinho-agent"` 다.** 전용 에이전트를 이름으로 지정한 곳(`zstack:comment-sicko`, `zstack:thermo-nuclear-review-subagent`, `zstack:thermo-nuclear-code-quality-review-subagent`)만 예외다. 플러그인 에이전트는 플러그인 네임스페이스 아래 등록된다. 맨 이름 `zzzinho-agent` 는 오류가 난다. `/zzzinho-mode` 를 받은 대화는 플레이북을 직접 실행한다.
+**zstack 의 스킬과 플레이북이 띄우는 서브에이전트는 모두 `subagent_type: "zstack:zzzinho-agent"` 다.** 전용 에이전트를 이름으로 지정한 곳(`zstack:comment-sicko`, `zstack:thermo-nuclear-review-subagent`, `zstack:thermo-nuclear-code-quality-review-subagent`)만 예외다. 플러그인 에이전트는 플러그인 네임스페이스 아래 등록된다. 맨 이름 `zzzinho-agent` 는 오류가 난다. `/zzzinho-mode` 를 받은 대화가 플레이북을 이끌고, 단계의 실행은 [Roles](#roles) 대로 맡긴다.
 
 **모든 `Agent` 호출의 기본값.** `run_in_background: true`, 전체 도구 접근(MCP 를 빼는 subagent_type 을 고르지 않는다), 컨텍스트를 붙여 넣지 말고 파일 경로로 가리키기, 역할마다 명시한 모델(백그라운드 워커 포함). `/setup-zstack` 이 `zstack-models.md` 를 쓰며, 그 역할별 줄이 아래 기본값과 라우팅되는 스킬(`arena`, `swarm`, `interrogate`)의 역할 모델을 덮어쓴다. 줄이 없는 역할은 기본값을 쓴다. `inherit-parent` 나 `auto` 줄이면 `Agent` 호출에서 `model` 을 뺀다. 그러면 그 역할은 에이전트 정의의 기본값인 opus 로 돈다 (`zzzinho-agent` 를 포함한 zstack 에이전트는 모두 `model: opus`). 부모 세션이 fable 이어도 서브에이전트는 fable 로 돌지 않는다. 각 코드 플레이북은 자기 줄(`feature, refactoring`, `bug-fix`, `perf-issue`, `hillclimb`)을 읽고, 글과 판단은 `judgment and prose` 를, 사소한 기계적 편집은 `swarm workers` 를 읽는다.
 

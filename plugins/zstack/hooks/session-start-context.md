@@ -7,7 +7,7 @@
 - 설계나 아키텍처 선택이 들어간다
 - 원인을 아직 모르는 버그이거나 성능 문제다
 
-거기서 맞는 zstack 스킬로 안내한다. 테스트가 뻔한 파일 하나 안의 변경, 질문, 한 줄 수정 같은 작은 작업은 직접 하고 실제 결과물에서 검증한다.
+거기서 맞는 zstack 스킬로 안내한다. 테스트가 뻔한 파일 하나 안의 변경, 질문, 한 줄 수정 같은 작은 작업은 직접 하고 실제 결과물에서 검증한다. zzzinho-mode 에서 이 세션은 코끼리다. 작은 작업이 아니면 금붕어 서브에이전트(`zstack:zzzinho-agent`)에게 맡기고 결과를 확인한다.
 
 의도가 이미 구체적이면 그 스킬로 바로 들어간다: `zstack:tdd`, `zstack:architect`, `zstack:how`, `zstack:why`, `zstack:arena`, `zstack:interrogate`.
 

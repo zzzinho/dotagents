@@ -22,6 +22,11 @@ architect, deslop, swarm, arena, blast-radius, correct, why, tdd, benchmark-chec
 - 원본(fe58aa5 기준)은 swarm·arena·interrogate·how 의 서브에이전트를 `general-purpose` 로 띄우고, poteto-mode 는 "Routed workflow skills (`interrogate`, `swarm`) set their own `subagent_type`. Respect it." 라고 한다.
 - zstack 은 스킬과 플레이북이 띄우는 서브에이전트를 모두 `zstack:zzzinho-agent` 로 띄운다. 전용 에이전트(`zstack:comment-sicko`, thermo-nuclear 리뷰 서브에이전트 둘)를 이름으로 지정한 곳만 예외다. 각 호출 지점의 kickoff 는 zzzinho-mode 의 Non-negotiables "에이전트를 띄울 때" 항목을 따른다. `scripts/test.sh` 가 `general-purpose` 로 띄우는 문장이 다시 생기는 것을 막는다.
 
+## 코끼리와 금붕어
+
+- 원본 pstack 은 Feature·Bug fix 에서만 구현을 위임하라고 하고, Investigation·Refactoring·Prototype·Authoring a skill 은 메인 세션이 직접 하게 돼 있었다.
+- zstack 은 zzzinho-mode 에 Roles 절을 두어 메인 세션을 코끼리로 두고, 작은 작업이 아니면 전부 금붕어(`zstack:zzzinho-agent`)에게 맡긴다.
+
 ## 새로 더한 스킬
 
 - push-back: 원본에 없다. 사용자가 한 말을 opus 와 sonnet 비평가가 따로 비평하고 종합한다. 모델 역할 `push-back critics` 를 `models.json`, `setup-zstack/scripts/sheet.awk`, setup-zstack 시트 예시에 함께 더했다.
