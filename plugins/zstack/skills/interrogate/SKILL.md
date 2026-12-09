@@ -17,7 +17,7 @@ description: "\"interrogate\", \"adversarial review\", \"multi-model review\", \
 
 ## 병렬로 띄우기
 
-적대자는 [Models](#models) 의 `interrogate reviewers` 줄(모델 시트가 있으면 그 줄)에 적힌 모델마다 하나씩, 한 메시지에서 `general-purpose`, `run_in_background: true` 로 띄운다. 각 적대자에게 자기 worktree 를 주고, 범위의 commit 안 된 변경을 그 worktree 에 복사한다. 적대자는 금붕어다. 새로 띄우고, 범위와 의도와 아래 브리프만 준다. 코끼리(이 세션)의 판단은 주지 않는다.
+적대자는 [Models](#models) 의 `interrogate reviewers` 줄(모델 시트가 있으면 그 줄)에 적힌 모델마다 하나씩, 한 메시지에서 `subagent_type: "zstack:zzzinho-agent"`, `run_in_background: true` 로 띄운다. kickoff 첫 줄과 zzzinho-mode `SKILL.md` 의 절대 경로는 `../zzzinho-mode/SKILL.md` 의 Non-negotiables "에이전트를 띄울 때" 항목대로 쓴다. 각 적대자에게 자기 worktree 를 주고, 범위의 commit 안 된 변경을 그 worktree 에 복사한다. 적대자는 금붕어다. 새로 띄우고, 범위와 의도와 아래 브리프만 준다. 코끼리(이 세션)의 판단은 주지 않는다.
 
 > 이 변경을 깨뜨려라. 각 지적은 실제 코드에 대한 실행으로 증명한다. 실패하는 테스트, 재현 스크립트, 잘못된 동작을 보여주는 명령 출력 같은 것이다. 설계나 계획이면 프로토타입을 돌리거나 현재 트리를 찔러본다. 재현물은 자기 worktree 에 둔다. 각 지적은 제목, 정확한 명령, 그 명령이 출력한 내용, 의도가 요구하는 출력으로 보고한다. 실행하지 않은 것은 빼라. 스타일, 이름, 구조, 앞으로의 변경이 있어야 문제가 되는 위험이 여기에 든다. 지적이 없는 것도 유효한 결과다.
 

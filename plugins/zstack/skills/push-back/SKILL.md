@@ -13,7 +13,7 @@ description: "사용자가 한 말(주장, 계획, 결정, 가정)을 opus 와 s
 
 ## 2. 비평가 띄우기
 
-[Models](#models) 의 `push-back critics` 줄(모델 시트가 있으면 그 줄)에 적힌 모델마다 비평가를 하나씩 띄운다. 한 메시지에서 `subagent_type: "general-purpose"`, `run_in_background: true` 로 띄운다. 수준이 적히지 않은 항목은 `effort: "medium"` 으로 띄운다.
+[Models](#models) 의 `push-back critics` 줄(모델 시트가 있으면 그 줄)에 적힌 모델마다 비평가를 하나씩 띄운다. 한 메시지에서 `subagent_type: "zstack:zzzinho-agent"`, `run_in_background: true` 로 띄운다. kickoff 첫 줄과 zzzinho-mode `SKILL.md` 의 절대 경로는 `../zzzinho-mode/SKILL.md` 의 Non-negotiables "에이전트를 띄울 때" 항목대로 쓴다. 수준이 적히지 않은 항목은 `effort: "medium"` 으로 띄운다.
 
 비평가는 금붕어다. 매번 새로 띄우고, 사용자 말 원문과 모은 경로와 아래 브리프만 준다. 이 세션의 의견, 동의 여부, 다른 비평가의 존재는 주지 않는다.
 

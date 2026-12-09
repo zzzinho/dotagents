@@ -66,7 +66,7 @@ ts	phase	decision	why	evidence	result
 
 ## 다른 모델로 기록 검토하기
 
-넘기기 전에 작업한 모델과 다른 계열의 모델로 서브에이전트를 띄운다. 자기 검토로 대신할 수 없다. 서브에이전트는 감사 기록과 실행의 transcript 를 읽고 사용자가 주의할 점을 짚는다. 작업을 다시 하는 게 아니라 아쉽거나 위험한 것을 훑는다. 서브에이전트마다 일에 맞는 reasoning 수준을 **zzzinho-mode** 스킬의 Subagents 섹션대로 고른다.
+넘기기 전에 작업한 모델과 다른 계열의 모델로 서브에이전트를 `subagent_type: "zstack:zzzinho-agent"` 로 띄운다. kickoff 첫 줄과 zzzinho-mode `SKILL.md` 의 절대 경로는 `../zzzinho-mode/SKILL.md` 의 Non-negotiables "에이전트를 띄울 때" 항목대로 쓴다. 자기 검토로 대신할 수 없다. 서브에이전트는 감사 기록과 실행의 transcript 를 읽고 사용자가 주의할 점을 짚는다. 작업을 다시 하는 게 아니라 아쉽거나 위험한 것을 훑는다. 서브에이전트마다 일에 맞는 reasoning 수준을 **zzzinho-mode** 스킬의 Subagents 섹션대로 고른다.
 
 - 근거가 약하거나 없는 결정.
 - 건너뛰었거나 transcript 에 증거 없이 했다고만 한 검증 단계.

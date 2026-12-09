@@ -15,7 +15,7 @@ description: "같은 작업에 후보 N개를 병렬로 띄우고, base 하나�
 
 1. 각 후보가 만들 산출물을 밝힌다.
 2. 채점 기준을 도출한다. *이* 작업에서 성공이 어떤 모습인지에 대한 구체적이고 채점 가능한 기준 3-6개다. Phase D 에서 고르는 쪽이 쓰는 도구다. 후보는 작업만 본다.
-3. 2-3명을 고른다. 각각 `general-purpose` 로 `model: "opus"`, `effort: "medium"` 을 주고 띄운다. 다양성은 다른 모델이 아니라 새롭고 독립된 컨텍스트, 그리고 후보끼리 서로 보지 못하는 데서 나온다. 정말로 다른 설계 방향이 있을 때만 더 띄운다.
+3. 2-3명을 고른다. 각각 `subagent_type: "zstack:zzzinho-agent"`, `model: "opus"`, `effort: "medium"` 으로 띄운다. kickoff 첫 줄과 zzzinho-mode `SKILL.md` 의 절대 경로는 `../zzzinho-mode/SKILL.md` 의 Non-negotiables "에이전트를 띄울 때" 항목대로 쓴다. 다양성은 다른 모델이 아니라 새롭고 독립된 컨텍스트, 그리고 후보끼리 서로 보지 못하는 데서 나온다. 정말로 다른 설계 방향이 있을 때만 더 띄운다.
 4. 각 후보에게 자기만의 출력 위치(가능하면 git worktree, 아니면 `/tmp/arena-<slug>/candidate-<n>/`)를 줘서 후보가 공유 상태에 쓰지 않게 한다.
 
 ## Phase B: Fan out
@@ -26,7 +26,7 @@ N개의 서브에이전트를 한 메시지에서 `run_in_background: true` 로 
 
 ## Phase C: Cross-judge
 
-Phase B 후보가 모두 끝나면 읽기 전용 판정자 하나를 `model: "opus"`, `effort: "medium"` 으로 새로 띄운다. 판정자의 독립성은 새 컨텍스트에서 나온다. 채점 기준과 후보 경로만 본다. 네가 Phase D 에서 읽는 동안 판정자는 각 후보를 경로 라벨로 채점 기준 항목마다 채점하고 base 를 추천한다.
+Phase B 후보가 모두 끝나면 읽기 전용 판정자 하나를 `subagent_type: "zstack:zzzinho-agent"`, `model: "opus"`, `effort: "medium"` 으로 새로 띄운다. kickoff 첫 줄과 zzzinho-mode `SKILL.md` 의 절대 경로는 `../zzzinho-mode/SKILL.md` 의 Non-negotiables "에이전트를 띄울 때" 항목대로 쓴다. 판정자의 독립성은 새 컨텍스트에서 나온다. 채점 기준과 후보 경로만 본다. 네가 Phase D 에서 읽는 동안 판정자는 각 후보를 경로 라벨로 채점 기준 항목마다 채점하고 base 를 추천한다.
 
 ## Phase D: Pick a base
 

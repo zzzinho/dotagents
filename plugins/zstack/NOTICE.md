@@ -16,7 +16,11 @@ architect, deslop, swarm, arena, blast-radius, correct, why, tdd, benchmark-chec
 - 다른 도구용 안내, `pstack-models.md` 의존, `unslop`·`how`·playbook 참조를 걷어냈다.
 - architect 에 타입·경계·도메인 모델링 원칙을 두 문장으로 넣었다.
 - swarm·arena 에 코끼리-금붕어 역할 구분을 넣었다 (근거: google/elephant-goldfish-model). 금붕어(워커·후보·판정자)는 `model: "opus"`, `effort: "medium"` 으로 띄운다. 결론 숨기기는 판단 역할 금붕어에만 적용한다. arena 판정자를 다른 계열 모델로 두던 규칙은 지웠다.
-- swarm 워커를 `general-purpose` 대신 `zstack:zzzinho-agent` 로 띄운다. 브리프 첫 줄은 zzzinho-mode 의 kickoff 규칙을 따른다.
+
+## 서브에이전트 타입
+
+- 원본(fe58aa5 기준)은 swarm·arena·interrogate·how 의 서브에이전트를 `general-purpose` 로 띄우고, poteto-mode 는 "Routed workflow skills (`interrogate`, `swarm`) set their own `subagent_type`. Respect it." 라고 한다.
+- zstack 은 스킬과 플레이북이 띄우는 서브에이전트를 모두 `zstack:zzzinho-agent` 로 띄운다. 전용 에이전트(`zstack:comment-sicko`, thermo-nuclear 리뷰 서브에이전트 둘)를 이름으로 지정한 곳만 예외다. 각 호출 지점의 kickoff 는 zzzinho-mode 의 Non-negotiables "에이전트를 띄울 때" 항목을 따른다. `scripts/test.sh` 가 `general-purpose` 로 띄우는 문장이 다시 생기는 것을 막는다.
 
 ## 새로 더한 스킬
 

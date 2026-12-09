@@ -32,7 +32,7 @@ description: "더 좁은 플레이북이 맞지 않을 때 감사 가능한 플�
 - 작업 전에 검증 하네스를 만들고, 변경 전 상태에서 기준값을 잡아 확인이 "옛 값 대 새 값" 으로 읽히게 한다.
 - 게이트는 첫 실행이 무엇에 묶였는지, 기대한 수 대비 몇 항목이 돌았는지, 각 단계의 자체 종료 코드, 심어 둔 실패가 빨간색이 되는 것을 보여준 뒤에야 인정한다.
 - 되돌릴 수 없는 설계 결정에는 **architect** 스킬을 돌린다(그것이 **arena** 를 돌린다). 형태가 이미 구체적인 기계적 작업에는 건너뛴다. 정해진 설계에 arena 를 또 돌리는 것은 과잉 설계다(**laziness-protocol** 원칙 스킬).
-- 무엇을 병렬로 띄울지 정한다. 이음매를 따라서만 병렬화하고, 워커마다 자기 worktree 나 branch 를 준다(**separate-before-serializing-shared-state** 원칙 스킬). 과하게 띄우지 않는다. 서브에이전트마다 **zzzinho-mode** 스킬의 Subagents 섹션에 따라 작업에 맞는 reasoning 수준을 고른다.
+- 무엇을 병렬로 띄울지 정한다. 이음매를 따라서만 병렬화하고, 워커마다 자기 worktree 나 branch 를 준다(**separate-before-serializing-shared-state** 원칙 스킬). 과하게 띄우지 않는다. 워커는 `subagent_type: "zstack:zzzinho-agent"` 로 띄우고, kickoff 첫 줄과 zzzinho-mode `SKILL.md` 의 절대 경로는 `../zzzinho-mode/SKILL.md` 의 Non-negotiables "에이전트를 띄울 때" 항목대로 쓴다. 서브에이전트마다 **zzzinho-mode** 스킬의 Subagents 섹션에 따라 작업에 맞는 reasoning 수준을 고른다.
 - 워커들이 공유하는 실행 자원(저장소, virtualenv, 테스트 데이터베이스 등)을 나열한다. 잠금을 더하기 전에 워커별로 분리하고, 병렬 수와 반영 묶음 크기는 남은 가장 느린 배타적 게이트에 맞춘다.
 - 설계한 단계 목록을 적어 둔다. 사람이 리뷰하는 것은 그 목록이다.
 

@@ -32,7 +32,7 @@ description: "\"automate me\", \"create/update/refresh my -mode skill\", \"turn/
 
 병렬로 띄우기 전에 현재 워크스페이스의 transcript 위치를 찾는다. Claude Code 는 `${CLAUDE_CONFIG_DIR:-$HOME/.claude}/projects/<encoded-cwd>/*.jsonl` 에 저장한다. `<encoded-cwd>` 를 손으로 만들지 말고 `node <plugin>/skills/reflect/scripts/claude-project-dir.mjs` 를 실행해 이 세션의 디렉터리를 출력한다. 그 경로만 쓴다. `${CLAUDE_CONFIG_DIR:-$HOME/.claude}/projects/` 전체를 glob 하지 않는다. 워크스페이스 경계를 넘어 관련 없는 프로젝트의 비공개 채팅을 읽게 된다.
 
-그 범위 안에서 최근 에이전트 대화를 훑어 반복되는 패턴을 찾는다. 기록을 나눠 여러 서브에이전트를 병렬로 띄운다(예: 최근 2-4주를 3조각으로 나눠 각 조각에 재료가 충분하게). 서브에이전트마다 **zzzinho-mode** 스킬의 Subagents 섹션에 따라 작업에 맞는 reasoning 수준을 고른다. 조각별 채굴 서브에이전트는 부모가 준 워크스페이스 범위 경로에서 transcript 를 읽고, 아래 신호를 찾아, 본 패턴을 근거 위치와 함께 짧은 구조화 목록으로 돌려준다. 기본으로 찾을 신호:
+그 범위 안에서 최근 에이전트 대화를 훑어 반복되는 패턴을 찾는다. 기록을 나눠 여러 서브에이전트를 `subagent_type: "zstack:zzzinho-agent"` 로 병렬로 띄운다(예: 최근 2-4주를 3조각으로 나눠 각 조각에 재료가 충분하게). kickoff 첫 줄과 zzzinho-mode `SKILL.md` 의 절대 경로는 `../zzzinho-mode/SKILL.md` 의 Non-negotiables "에이전트를 띄울 때" 항목대로 쓴다. 서브에이전트마다 **zzzinho-mode** 스킬의 Subagents 섹션에 따라 작업에 맞는 reasoning 수준을 고른다. 조각별 채굴 서브에이전트는 부모가 준 워크스페이스 범위 경로에서 transcript 를 읽고, 아래 신호를 찾아, 본 패턴을 근거 위치와 함께 짧은 구조화 목록으로 돌려준다. 기본으로 찾을 신호:
 
 - 응답 선호(길이, 어조, 형식, "더 쉽게 말해" 같은 교정)
 - 위임 습관(서브에이전트, 모델, 특화 워크플로, 병렬성)

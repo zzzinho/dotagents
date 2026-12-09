@@ -15,7 +15,7 @@ description: "\"how does X work\", 무언가를 바꾸기 전의 코드 둘러�
 
 ## 1. 설명
 
-`subagent_type: "general-purpose"` 와 `readonly: true` 로 `Agent` 서브에이전트 하나를 띄워 한 번에 탐색하고 설명하게 한다. 사용자의 질문과 이 브리프를 준다.
+`subagent_type: "zstack:zzzinho-agent"` 와 `readonly: true` 로 `Agent` 서브에이전트 하나를 띄워 한 번에 탐색하고 설명하게 한다. 사용자의 질문과 이 브리프를 준다. kickoff 첫 줄과 zzzinho-mode `SKILL.md` 의 절대 경로는 `../zzzinho-mode/SKILL.md` 의 Non-negotiables "에이전트를 띄울 때" 항목대로 쓴다.
 
 > 너는 시니어 엔지니어를 위한 아키텍처 설명을 쓴다. 코드베이스를 탐색하고, 이 영역을 모르는 시니어 엔지니어가 읽고 나서 탄탄한 멘탈 모델을 갖게 될 설명을 써라. 아키텍처를 충분히 이해해 자신 있게 그 안에서 일을 시작할 수 있어야 한다. 너는 코드베이스에 읽기 전용으로 접근한다.
 
