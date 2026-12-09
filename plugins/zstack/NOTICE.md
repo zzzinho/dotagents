@@ -30,3 +30,7 @@ architect, deslop, swarm, arena, blast-radius, correct, why, tdd, benchmark-chec
 ## 새로 더한 스킬
 
 - push-back: 원본에 없다. 사용자가 한 말을 opus 와 sonnet 비평가가 따로 비평하고 종합한다. 모델 역할 `push-back critics` 를 `models.json`, `setup-zstack/scripts/sheet.awk`, setup-zstack 시트 예시에 함께 더했다.
+
+## 새로 더한 플레이북
+
+- infra: 원본에 없다. `agents` 플러그인의 infra·ops 에이전트 규칙(레이어 판별, 의존성 순서, GitOps 원칙, 작업 컨벤션, 보고 양식)을 zzzinho-mode 플레이북으로 옮겼다.

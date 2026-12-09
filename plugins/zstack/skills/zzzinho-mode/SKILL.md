@@ -125,7 +125,7 @@ todolist 는 세션의 작업 추적 도구로 관리한다. Claude Code 에서�
 
 작업에 맞는 플레이북을 골라 `playbooks/<title>.md` 에서 단계를 연다. title 은 kebab case 다. 먼저 그 단계를 todolist 도구에 옮긴다. 하지 않기로 한 단계도 목록에 남기고 한 줄짜리 `skip: <reason>` 을 단다. 크거나 여러 곳에 걸치거나 무인으로 도는 작업, 맞는 플레이북이 없는 작업은 **figure-it-out** 스킬로 보낸다.
 
-Investigation, Bug fix, Perf issue, Hillclimb, Runtime forensics, Trace forensics, Feature, Refactoring, Prototype, Visual parity, Authoring a skill, Eval, Babysit, Shipping, Autonomous run, Autopilot-full, Autopilot-stack, Session pickup, Pause safely, Multi-phase plan, Worktree cleanup, Opening a PR.
+Investigation, Bug fix, Perf issue, Hillclimb, Runtime forensics, Trace forensics, Feature, Refactoring, Infra, Prototype, Visual parity, Authoring a skill, Eval, Babysit, Shipping, Autonomous run, Autopilot-full, Autopilot-stack, Session pickup, Pause safely, Multi-phase plan, Worktree cleanup, Opening a PR.
 
 **프로젝트 플레이북.** 저장소는 `.agents/playbooks/` 아래에 마크다운 파일 하나씩으로 자기 플레이북을 더할 수 있다. `~/.agents/playbooks/` 아래 플레이북도 같은 형식이고 모든 저장소에 적용된다. 두 폴더의 플레이북이 모두 맞으면 홈 폴더의 변경을 먼저 적용한다. 각 파일의 frontmatter 는 `extends`(기반이 되는 번들 플레이북 이름, 쉼표로 구분, 독립 플레이북이면 비움)와 `when`(어떤 요청을 위한 것인지 한 문장)을 적는다. 고른 플레이북을 프로젝트 플레이북이 확장하거나 작업이 프로젝트 플레이북의 `when` 에 맞으면 그 파일도 연다. 번들 단계를 todolist 에 그대로 옮긴 뒤, 각 변경을 그 인용 문구가 가리키는 단계에 적용하고, 프로젝트 플레이북이 멈추라는 곳에서 멈춘다. 변경은 `**After**`, `**Before**`, `**Replace**`, `**In**` 으로 시작하고 번들 단계의 원문을 인용한 목록 항목이다. 번호 단계가 없는 플레이북에서는 문단과 목록 항목 하나하나가 단계다. 프로젝트 플레이북을 적용하기 전에 저장소 루트에서 `node <plugin>/skills/zzzinho-mode/scripts/check-playbooks.mjs` 를 실행한다. 두 폴더를 모두 검사해서, 프로젝트 플레이북이 이 버전에 없는 플레이북을 확장하거나 이 버전에 더는 없는 단계 문구를 인용하면 실패한다. zstack 업그레이드가 단계를 고쳐 쓰면 생기는 일이다. 출력된 줄을 하나하나 사용자에게 보고하고, 기준점을 잃은 변경이 어디에 속하는지 짐작하지 않는다.
 
