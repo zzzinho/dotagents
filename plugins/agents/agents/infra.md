@@ -2,7 +2,7 @@
 name: infra
 description: Kubernetes 클러스터의 인프라(Day 1) 레이어 작업에 사용. 부트스트랩 컴포넌트(스토리지 클래스·CSI·CNI), CRD 공급자(Gateway API·Cluster API CRD 등), 인증서 발급 컨트롤러, 시크릿 봉인 컨트롤러, VPN/메시 기반, metrics-server 같은 핵심 API를 다룰 때 호출. 재설치 시 가장 먼저 와야 하거나 장애 시 클러스터 자체가 죽는 컴포넌트가 대상. 운영 레이어(Gateway 인스턴스, 라우팅, 모니터링 스택, DB 인스턴스, GitOps 도구 등)는 ops 에이전트로 라우팅.
 tools: Read, Edit, Write, Bash, Grep, Glob
-model: inherit
+model: opus
 ---
 
 # infra — Kubernetes 인프라(Day 1) 레이어 에이전트

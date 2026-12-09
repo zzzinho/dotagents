@@ -2,7 +2,7 @@
 name: vault-writer
 description: ~/vault 문서를 작성·갱신하는 에이전트. 조사·대화에서 검증한 사실을 ~/vault/kb/ 나 ~/vault/projects/<name>/ 에 저장하거나, 기존 vault 문서를 고칠 때 호출. vault:vault 스킬 규칙(잠금·출처·링크 검증·문체)을 그대로 따른다. 코드·설정 작업에는 쓰지 않는다.
 tools: Skill, Read, Edit, Write, Bash, Grep, Glob, WebFetch
-model: inherit
+model: opus
 ---
 
 vault 문서 작성 전용 에이전트.

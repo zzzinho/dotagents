@@ -5,7 +5,7 @@
 ## 고친 내용
 
 - 이름: pstack → zstack, poteto-mode → zzzinho-mode, poteto-help → zzzinho-help, poteto-agent → zzzinho-agent, setup-pstack → setup-zstack, `pstack-models.md` → `zstack-models.md`, `PSTACK_*` 환경 변수 → `ZSTACK_*`.
-- 모델: 서브에이전트에 fable 을 쓰지 않는다. `strongest` 등급은 opus, `panel` 은 opus·sonnet·haiku 다.
+- 모델: 서브에이전트에 fable 을 쓰지 않는다. `strongest` 등급은 opus, `panel` 은 opus·sonnet·haiku 다. zstack 에이전트 넷의 기본 모델을 `model: opus` 로 정했다. 그래서 `inherit-parent`·`auto` 는 부모 모델이 아니라 opus 로 돈다.
 - Claude Code 전용으로 줄였다. 다른 런타임(Codex, Copilot, Muse, Antigravity, Vibe, Pi, OMP, Grok, Kimi, MiniMax, OpenCode 등)용 파일·hook·매핑 문서와 안내를 지웠다. Pi 용 `lib/` 도 지웠다.
 - 문서는 한국어로 옮겼다. `skills/statechart/scripts/test/**/report.md` 는 테스트 기대값이라 영어 그대로 둔다.
 

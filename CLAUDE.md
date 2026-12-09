@@ -8,6 +8,7 @@
 - `plugins/<name>/.claude-plugin/plugin.json` — 플러그인 manifest
 - `plugins/cockpit/scripts/statusline-command.sh` — `~/.claude/settings.json` 의 `statusLine` 이 이 경로를 직접 실행한다. 옮기거나 이름을 바꾸면 settings 도 같이 고칠 것.
 - `plugins/agents/agents/*.md` — 서브에이전트. `agents:<name>` 으로 로드된다. `~/.claude/agents` 는 쓰지 않는다.
+- `plugins/*/agents/*.md` — 모든 플러그인의 에이전트 정의는 frontmatter 에 `model` 을 `opus`·`sonnet`·`haiku` 중 하나로 명시한다. `inherit` 와 fable 은 쓰지 않는다. 그래야 `model` 을 넘기지 않는 호출이 부모 세션 모델(fable 일 수 있다)로 돌지 않는다. `scripts/test.sh` 가 검사하고 `dotagents:update` 의 `ship.sh` 가 push 전에 돌린다.
 - `plugins/vault/` — vault 관련은 전부 여기. `skills/vault/SKILL.md` 는 `vault:vault` 스킬, `agents/vault-writer.md` 는 `vault:vault-writer` 에이전트. `~/.claude/skills` 에는 claude.ai 동기화 스킬(`synced/`)만 둔다.
 - `plugins/dotagents/` — 다른 세션에서 이 저장소를 고치는 `dotagents:update` 스킬. `.claude/worktrees/` 에 worktree 를 만들어 고치고 `skills/update/scripts/ship.sh` 로 main 에 바로 push 한 뒤 이 체크아웃을 fast-forward 한다. 이 체크아웃이 main 이 아니면 push 한 변경이 반영되지 않는다.
 - `plugins/zstack/` — pstack 을 한국어로 옮긴 스킬 묶음. 출처와 고친 내용은 `NOTICE.md`. 모델 기본값은 `models.json` 과 각 스킬의 Models 절을 함께 고친다. 서브에이전트에 fable 은 쓰지 않는다.
@@ -21,6 +22,7 @@
 ```bash
 claude plugin validate .
 claude plugin validate plugins/<name>
+sh scripts/test.sh
 ```
 
 README·아이콘 경고는 공식 디렉토리 제출용이라 무시한다.

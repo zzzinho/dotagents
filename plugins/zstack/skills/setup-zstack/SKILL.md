@@ -19,7 +19,7 @@ description: zstack 이 역할별로 쓸 모델을 설정한다. 쓸 수 있는 
 
 ### 1. 쓸 수 있는 모델 찾기
 
-이 세션에서 `Agent` 도구의 `model` 파라미터가 받는 모델 이름을 나열한다. 믿을 수 있는 출처는 이것뿐이다. 아래 [Models](#models) 에 있는 계열 이름이 그것이고, 각각 그 계열의 현재 모델로 돈다. 전체 모델 ID 는 거부된다. 기본 패널도 거기 있다. 패널은 계열이 서로 다르게 골랐다. 사용자에게 확인을 받고, 더 쓰고 싶은 slug 가 있으면 붙여 달라고 한다. 쓸 수 있는지 확인하지 않은 실제 slug 는 절대 쓰지 않는다. 별칭 `inherit-parent` 와 `auto` 는 찾은 slug 가 아니어도 언제나 유효하다. 둘 다 그 역할을 부모 세션의 모델로 돌린다는 뜻이고, `Agent` 호출에서는 `model` 을 빼는 것으로 나타낸다.
+이 세션에서 `Agent` 도구의 `model` 파라미터가 받는 모델 이름을 나열한다. 믿을 수 있는 출처는 이것뿐이다. 아래 [Models](#models) 에 있는 계열 이름이 그것이고, 각각 그 계열의 현재 모델로 돈다. 전체 모델 ID 는 거부된다. fable 은 찾았더라도 선택지에서 뺀다. 서브에이전트는 fable 로 돌리지 않고, `check-sheet.sh` 도 fable 을 거부한다. 기본 패널도 거기 있다. 패널은 계열이 서로 다르게 골랐다. 사용자에게 확인을 받고, 더 쓰고 싶은 slug 가 있으면 붙여 달라고 한다. 쓸 수 있는지 확인하지 않은 실제 slug 는 절대 쓰지 않는다. 별칭 `inherit-parent` 와 `auto` 는 찾은 slug 가 아니어도 언제나 유효하다. 둘 다 `Agent` 호출에서 `model` 을 빼는 것으로 나타내고, 그러면 그 역할은 부모 세션의 모델이 아니라 에이전트 정의의 기본값 opus 로 돈다.
 
 ### 2. 현재 상태 읽기
 
@@ -48,7 +48,7 @@ description: zstack 이 역할별로 쓸 모델을 설정한다. 쓸 수 있는 
 ```markdown
 # zstack model configuration
 
-Per-role model overrides for zstack skills. Each zstack SKILL.md names its defaults in a Models section; the values here override those defaults. Delete a line to fall back to the skill default. A value of `inherit-parent` or `auto` runs that role on the parent session's model (the `Agent` call omits `model`); an alias entry in a panel list still counts toward that panel's fan-out. A model may carry a reasoning effort, as in `opus @xhigh` (levels: low, medium, high, xhigh, max); the role's subagent then runs at that level, each entry of a panel list on its own. `default effort` sets the level for a value without one; `session` starts from the parent session's effort. `session hook: off` stops the zstack routing hook from injecting the zzzinho-mode mandate; any other value, or no line, leaves it on. Setting `ZSTACK_SESSION_HOOK=off` in the environment also keeps the hook off.
+Per-role model overrides for zstack skills. Each zstack SKILL.md names its defaults in a Models section; the values here override those defaults. Delete a line to fall back to the skill default. A value of `inherit-parent` or `auto` omits `model` from the `Agent` call, so that role runs on the agent definition's default, opus, not on the parent session's model; `fable` is never valid; an alias entry in a panel list still counts toward that panel's fan-out. A model may carry a reasoning effort, as in `opus @xhigh` (levels: low, medium, high, xhigh, max); the role's subagent then runs at that level, each entry of a panel list on its own. `default effort` sets the level for a value without one; `session` starts from the parent session's effort. `session hook: off` stops the zstack routing hook from injecting the zzzinho-mode mandate; any other value, or no line, leaves it on. Setting `ZSTACK_SESSION_HOOK=off` in the environment also keeps the hook off.
 
 feature, refactoring: sonnet
 bug-fix: opus

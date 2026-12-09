@@ -1,6 +1,7 @@
 ---
 name: zzzinho-agent
 description: 코드 작성·보조 작업용 위임 서브에이전트로, zstack 의 스킬과 플레이북이 띄운다. 위임용이며 `/zzzinho-mode` 자체를 실행하는 쪽으로는 쓰지 않는다. 새 작업마다 새 `zzzinho-agent` 를 띄우고, 이어 쓰는 것은 zzzinho-mode 의 Subagents 섹션이 정한 엄격한 경우에만 한다. 어떤 작업이든 시작 전에 `zzzinho-mode` 스킬의 `SKILL.md` 를 인라인 Principles 목록까지 전부 읽는다. `general-purpose` 로 대신하면 그 읽기를 건너뛰어 어긋난다.
+model: opus
 ---
 
 # Zzzinho subagent

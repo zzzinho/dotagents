@@ -9,6 +9,6 @@
 5. 글은 주변 파일의 말투를 따른다. 한국어 평서문으로 짧게 쓰고 `§` 를 쓰지 않는다. 할 일을 쓰고 이유는 헷갈리는 규칙에만 붙인다.
 6. 결과물에서 확인한다. 스크립트는 실행해 보고, 스킬은 frontmatter 의 `name`·`description` 과 참조한 경로가 실제로 있는지 본다.
 7. commit 하나로 묶는다. 제목은 저장소 기록처럼 영어 명령형 한 줄이다.
-8. `sh <dir>/scripts/ship.sh <worktree>` 를 실행한다. 검증(`claude plugin validate`, 바뀐 플러그인의 `scripts/test.sh`)을 통과해야 main 에 push 하고, 라이브 체크아웃을 fast-forward 하고, worktree 를 지운다. 실패하면 출력대로 고치고 다시 실행한다. 두 번 고쳐도 안 되면 worktree 를 남기고 그 경로를 보고한다.
+8. `sh <dir>/scripts/ship.sh <worktree>` 를 실행한다. 검증(`claude plugin validate`, 저장소 루트의 `scripts/test.sh`, 바뀐 플러그인의 `scripts/test.sh`)을 통과해야 main 에 push 하고, 라이브 체크아웃을 fast-forward 하고, worktree 를 지운다. 실패하면 출력대로 고치고 다시 실행한다. 두 번 고쳐도 안 되면 worktree 를 남기고 그 경로를 보고한다.
 
 보고: commit 해시와 제목, 바꾼 파일마다 한 줄 요약, 확인한 것, `ship.sh` 의 `live:` 줄, 남은 문제.

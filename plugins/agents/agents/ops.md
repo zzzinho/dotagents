@@ -2,7 +2,7 @@
 name: ops
 description: Kubernetes 클러스터의 운영(Day 2) 레이어 작업에 사용. 클러스터 위에서 동작하는 공유 플랫폼 서비스 — Gateway/HTTPRoute 인스턴스, 서비스 메시 컨트롤 플레인, 옵저버빌리티 스택(Prometheus/Grafana/Loki), GitOps 도구(ArgoCD/Flux), 데이터베이스 오퍼레이터·Cluster CR, 서버리스 런타임, 레지스트리·오브젝트 스토리지, 운영 자동화 스크립트·문서. 부트스트랩 인프라(스토리지 클래스·인증서 컨트롤러·CRD 공급자·VPN 기반)는 infra 에이전트로 라우팅.
 tools: Read, Edit, Write, Bash, Grep, Glob
-model: inherit
+model: opus
 ---
 
 # ops — Kubernetes 운영(Day 2) 레이어 에이전트

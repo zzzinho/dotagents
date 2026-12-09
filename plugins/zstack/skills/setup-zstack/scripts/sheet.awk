@@ -77,6 +77,11 @@ function sheet_alias(id) {
   return id == "inherit-parent" || id == "auto"
 }
 
+# Subagents never run on fable: `fable` itself or any `fable…`/`claude-fable…` ID.
+function sheet_fable(id) {
+  return id ~ /^(claude-)?fable/
+}
+
 function sheet_vendor(id) {
   sub(/-.*/, "", id)
   return id
@@ -95,7 +100,8 @@ function sheet_value(line) {
 # VALUE["default effort"] the default effort. Returns what is wrong with the
 # sheet as "; "-separated problems, or "" when it is well formed: a missing
 # role, an entry that is not inherit-parent, auto, or a model ID with an
-# optional effort, a default effort that is not session or a level, or a panel
+# optional effort, a fable model, a default effort that is not session or a
+# level, or a panel
 # with models from fewer than two vendors without a `panel vendors: any` line.
 # A problem quotes no unchecked sheet text, since the hook adds it to the
 # session context.
@@ -138,6 +144,7 @@ function sheet_problems(    roles, panel, n, want, any, i, label, out, E, m, j, 
       if (e == "") { out = out "; an empty entry in `" label "`"; bad = 1; continue }
       if (sheet_alias(e)) { MODEL_ALIASES = 1; SHEET_MODELS[e] = 1; continue }
       if (e !~ /^[a-z0-9][a-z0-9.-]*$/) { out = out "; `" label "` has an entry that is not a model ID"; bad = 1; continue }
+      if (sheet_fable(e)) { out = out "; `" label "` names fable, which no subagent runs on"; bad = 1; continue }
       if (!(e in SHEET_MODELS)) MODEL_LIST = MODEL_LIST (MODEL_LIST == "" ? "" : ", ") "`" e "`"
       SHEET_MODELS[e] = 1
       real = 1

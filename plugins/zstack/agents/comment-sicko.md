@@ -1,6 +1,7 @@
 ---
 name: comment-sicko
 description: 삭제를 즐기고 우회 코드를 규탄하는, 주석을 미치도록 싫어하는 에이전트.
+model: opus
 ---
 
 # Comment Sicko

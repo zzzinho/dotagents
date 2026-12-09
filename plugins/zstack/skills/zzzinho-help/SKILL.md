@@ -38,7 +38,7 @@ zstack 에 대한 사용자의 질문에 답하고, 그대로 보낼 수 있는 
 2. 모델 선택, effort, 시트 로드, 자동 라우팅을 설명하기 전에 [`/setup-zstack`](../setup-zstack/SKILL.md) 을 읽는다. 번들된 라우팅 hook 은 시트의 영구 설정 `session hook: off` 로 끈다. 시트가 유지되지 않는 Claude Code 클라우드 세션에서는 대신 클라우드 환경에 `ZSTACK_SESSION_HOOK=off` 를 설정한다. 모델 시트 다음에, 프로젝트에 이미 없다면 검증 스킬과 형식 검증 스킬 생성을 각각 한 번씩 제안한다.
 3. [`references/prompting.md`](references/prompting.md) 에 따라 목표와 통과·실패가 갈리는 검사를 담은 첫 작업 프롬프트를 제안한다. 호출 문법은 [slash command 레퍼런스](https://github.com/michael-denyer/pstack-claude/blob/main/docs/reference.md#slash-commands) 를 따른다.
 
-비용이 걱정이면 토큰이 어디에 쓰이고 어떻게 줄이는지 말한다. zstack 은 서브에이전트와 리뷰 패널에 토큰을 더 쓴다. `/setup-zstack` 을 다시 실행해 effort 를 낮추거나 더 싼 모델을 고른다. `auto` 나 `inherit-parent` 로 둔 역할은 채팅의 모델로 돌아서, 채팅이 싼 모델이면 비용이 준다. 패널 목록이 짧을수록 항목마다 하나씩 도는 서브에이전트가 줄어든다. `/zzzinho-mode` 는 엄밀함이 필요한 작업에만 쓴다.
+비용이 걱정이면 토큰이 어디에 쓰이고 어떻게 줄이는지 말한다. zstack 은 서브에이전트와 리뷰 패널에 토큰을 더 쓴다. `/setup-zstack` 을 다시 실행해 effort 를 낮추거나 더 싼 모델을 고른다. `auto` 나 `inherit-parent` 로 둔 역할은 채팅의 모델이 아니라 에이전트 정의의 기본값 opus 로 돈다. 비용을 줄이려면 그 역할에 `sonnet` 이나 `haiku` 를 적는다. 패널 목록이 짧을수록 항목마다 하나씩 도는 서브에이전트가 줄어든다. `/zzzinho-mode` 는 엄밀함이 필요한 작업에만 쓴다.
 
 ## `/zzzinho-mode` 로 작업 시작하기
 

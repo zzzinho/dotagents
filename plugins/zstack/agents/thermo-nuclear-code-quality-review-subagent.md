@@ -1,6 +1,7 @@
 ---
 name: thermo-nuclear-code-quality-review-subagent
 description: 열핵급 코드 품질 감사(유지보수성, 구조, 1k 줄 규칙, 스파게티, code-judo). 부모가 diff 와 파일 내용을 모은 뒤 `Agent` 도구로 호출한다. 채점 기준은 이 플러그인의 thermo-nuclear-code-quality-review 스킬에서 불러온다.
+model: opus
 ---
 
 # Thermo-Nuclear Code Quality Review

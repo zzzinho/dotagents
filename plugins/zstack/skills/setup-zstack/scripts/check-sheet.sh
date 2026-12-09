@@ -1,6 +1,6 @@
 #!/bin/sh
 # Checks a zstack model sheet: every role has a line, every entry is
-# inherit-parent, auto, or a model ID with an optional effort, and each panel
+# inherit-parent, auto, or a model ID (not fable) with an optional effort, and each panel
 # names models from two vendors unless the sheet has `panel vendors: any`.
 # Prints `sheet ok`, or `sheet invalid: <problems>` and exits 1.
 # Usage: check-sheet.sh [sheet]

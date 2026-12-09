@@ -1,6 +1,7 @@
 ---
 name: thermo-nuclear-review-subagent
 description: diff 범위로 한정한 열핵급 branch 감사(버그, 호환성 깨짐, 보안, devex, feature flag 누출). 부모가 diff 와 파일 내용을 모은 뒤 `Agent` 도구로 호출한다. 채점 기준은 이 플러그인의 thermo-nuclear-review 스킬에서 불러온다.
+model: opus
 ---
 
 # Thermo Nuclear Review (심층 리뷰)

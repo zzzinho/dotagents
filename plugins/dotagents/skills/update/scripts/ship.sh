@@ -12,6 +12,9 @@ die() { echo "ship: $*" >&2; exit 1; }
 
 validate() {
   claude plugin validate . >/dev/null 2>&1 || { claude plugin validate .; die "marketplace 검증 실패"; }
+  if [ -f scripts/test.sh ]; then
+    sh scripts/test.sh || die "scripts/test.sh 실패"
+  fi
   for p in $(git diff --name-only origin/main...HEAD | sed -n 's#^plugins/\([^/]*\)/.*#\1#p' | sort -u); do
     [ -d "plugins/$p" ] || continue
     claude plugin validate "plugins/$p" >/dev/null 2>&1 || { claude plugin validate "plugins/$p"; die "plugins/$p 검증 실패"; }
