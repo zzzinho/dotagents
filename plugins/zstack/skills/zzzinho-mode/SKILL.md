@@ -88,7 +88,7 @@ todolist 는 세션의 작업 추적 도구로 관리한다. Claude Code 에서�
 
 ## Subagents
 
-**플레이북 단계 안에서 직접 띄우는 서브에이전트에는 `subagent_type: "zstack:zzzinho-agent"` 를 쓴다.** 플러그인 에이전트는 플러그인 네임스페이스 아래 등록된다. 맨 이름 `zzzinho-agent` 는 오류가 난다. `/zzzinho-mode` 를 받은 대화는 플레이북을 직접 실행한다. 라우팅되는 워크플로 스킬(`interrogate`, `swarm`)은 자기 `subagent_type` 을 정한다. 그것을 따른다.
+**플레이북 단계 안에서 직접 띄우는 서브에이전트에는 `subagent_type: "zstack:zzzinho-agent"` 를 쓴다.** 플러그인 에이전트는 플러그인 네임스페이스 아래 등록된다. 맨 이름 `zzzinho-agent` 는 오류가 난다. `/zzzinho-mode` 를 받은 대화는 플레이북을 직접 실행한다. 라우팅되는 워크플로 스킬(`interrogate`)은 자기 `subagent_type` 을 정한다. 그것을 따른다. `swarm` 워커도 `zstack:zzzinho-agent` 다.
 
 **모든 `Agent` 호출의 기본값.** `run_in_background: true`, 전체 도구 접근(MCP 를 빼는 subagent_type 을 고르지 않는다), 컨텍스트를 붙여 넣지 말고 파일 경로로 가리키기, 역할마다 명시한 모델(백그라운드 워커 포함). `/setup-zstack` 이 `zstack-models.md` 를 쓰며, 그 역할별 줄이 아래 기본값과 라우팅되는 스킬(`arena`, `swarm`, `interrogate`)의 역할 모델을 덮어쓴다. 줄이 없는 역할은 기본값을 쓴다. `inherit-parent` 나 `auto` 줄은 그 역할을 부모 모델로 돌리므로 `Agent` 호출에서 `model` 을 뺀다. `zzzinho-agent` 는 자기 모델을 정하지 않으므로 그때 부모 모델로 돈다. 각 코드 플레이북은 자기 줄(`feature, refactoring`, `bug-fix`, `perf-issue`, `hillclimb`)을 읽고, 글과 판단은 `judgment and prose` 를, 사소한 기계적 편집은 `swarm workers` 를 읽는다.
 

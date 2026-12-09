@@ -35,11 +35,11 @@ description: "워커 N개를 병렬로 띄우고, 모두 끝날 때까지 기다
 
 ## B단계: Fan out
 
-워커 N개를 한 메시지에서 `subagent_type: "general-purpose"`, `model: "opus"`, `effort: "medium"`, `run_in_background: true` 로 모두 띄운다. Claude Code 서브에이전트는 모두 이 머신에서 돌므로, 격리는 원격 환경이 아니라 A단계에서 배정한 worktree 나 출력 디렉터리에서 온다.
+워커 N개를 한 메시지에서 `subagent_type: "zstack:zzzinho-agent"`, `model: "opus"`, `effort: "medium"`, `run_in_background: true` 로 모두 띄운다. Claude Code 서브에이전트는 모두 이 머신에서 돌므로, 격리는 원격 환경이 아니라 A단계에서 배정한 worktree 나 출력 디렉터리에서 온다.
 
 워커가 기본이 아닌 branch 에서 시작해야 하면 그 워커 자신의 worktree 에 그 branch 를 checkout 하고 브리프에 worktree 경로를 적는다.
 
-금붕어에게는 다른 것이 없으므로 모든 브리프는 혼자서 완결돼야 한다. 목표, 범위, 읽을 정확한 파일이나 경로, 정확한 조각이나 경주 갈래, 검증 방법, 보고할 내용을 넣는다. 보고는 근거와 함께 `PASS`, `ISSUES`, `BLOCKED` 를 쓴다. 결함을 증명할 수 있는 워커는 `ISSUES` 를 보고하고, 첫 번째만이 아니라 증명할 수 있는 문제를 모두 적는다.
+금붕어에게는 다른 것이 없으므로 모든 브리프는 혼자서 완결돼야 한다. 목표, 범위, 읽을 정확한 파일이나 경로, 정확한 조각이나 경주 갈래, 검증 방법, 보고할 내용을 넣는다. 브리프 첫 줄과 zzzinho-mode `SKILL.md` 의 절대 경로는 `../zzzinho-mode/SKILL.md` 의 Non-negotiables "에이전트를 띄울 때" 항목대로 쓴다. 첫 줄은 `Read <path>/worker.md before anything else.` 이고 `<path>` 는 zzzinho-mode 스킬 폴더의 절대 경로다. 보고는 근거와 함께 `PASS`, `ISSUES`, `BLOCKED` 를 쓴다. 결함을 증명할 수 있는 워커는 `ISSUES` 를 보고하고, 첫 번째만이 아니라 증명할 수 있는 문제를 모두 적는다.
 
 워커가 빠지면 N-1 개로 진행하고 그 사실을 적는다.
 
