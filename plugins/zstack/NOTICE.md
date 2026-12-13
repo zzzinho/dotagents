@@ -31,6 +31,11 @@ architect, deslop, swarm, arena, blast-radius, correct, why, tdd, benchmark-chec
 
 - push-back: 원본에 없다. 사용자가 한 말을 opus 와 sonnet 비평가가 따로 비평하고 종합한다. 모델 역할 `push-back critics` 를 `models.json`, `setup-zstack/scripts/sheet.awk`, setup-zstack 시트 예시에 함께 더했다.
 
+## 새로 더한 원칙
+
+- single-responsibility-open-closed: 원본에 없다. 코드를 쓰거나 고칠 때 항상 SRP 와 OCP 를 만족하게 하는 사용자 규칙이다. zzzinho-mode Principles 의 Architecture 묶음에 넣었다.
+- table-driven-tests-as-documentation: 원본에 없다. 테스트는 표 기반으로 쓰고, 성공과 실패 케이스를 함께 두고, 설명서처럼 읽히게 하는 사용자 규칙이다. zzzinho-mode Principles 의 Verification 묶음에 넣었다.
+
 ## 새로 더한 플레이북
 
 - infra: 원본에 없다. `agents` 플러그인의 infra·ops 에이전트 규칙(레이어 판별, 의존성 순서, GitOps 원칙, 작업 컨벤션, 보고 양식)을 zzzinho-mode 플레이북으로 옮겼다.
