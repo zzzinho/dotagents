@@ -38,4 +38,4 @@ architect, deslop, swarm, arena, blast-radius, correct, why, tdd, benchmark-chec
 
 ## 새로 더한 플레이북
 
-- infra: 원본에 없다. `agents` 플러그인의 infra·ops 에이전트 규칙(레이어 판별, 의존성 순서, GitOps 원칙, 작업 컨벤션, 보고 양식)을 zzzinho-mode 플레이북으로 옮겼다.
+- infra: 원본에 없다. `agents` 플러그인의 infra·ops 에이전트 규칙(레이어 판별, 의존성 순서, GitOps 원칙, 작업 컨벤션, 보고 양식)을 zzzinho-mode 플레이북으로 옮겼다. 사용자가 인프라 작업 중 내린 지시를 더했다.
