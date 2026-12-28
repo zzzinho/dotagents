@@ -87,6 +87,7 @@ zstack 에 대한 사용자의 질문에 답하고, 그대로 보낼 수 있는 
 | 끝난 작업에서 배운 것을 스킬 수정으로 옮기기 | [`/reflect`](../reflect/SKILL.md) |
 | 이 저장소에서 에이전트가 같은 실수를 반복하지 않게 하기 | [`/correct`](../correct/SKILL.md) |
 | 에이전트용 글을 감사해 강제할 수 있는 규칙은 코드와 검사로 바꾸고 나머지는 블라인드 ablation 으로 쳐내기 | [`/no-prose`](../no-prose/SKILL.md) |
+| 새 웹 UI 를 maru 에 카드로 둘지 정하고 입점시키기 | [`/maru-listing`](../maru-listing/SKILL.md) |
 | zstack 안에서 길 찾기 | `/zzzinho-help` |
 
 이 디렉터리 옆의 스킬 디렉터리가 표에 없으면 frontmatter 를 읽고 description 에 따라 안내한다. `principle-*` 디렉터리는 아래 원칙에서 다룬다.

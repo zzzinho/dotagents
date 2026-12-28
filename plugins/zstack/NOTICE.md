@@ -30,6 +30,7 @@ architect, deslop, swarm, arena, blast-radius, correct, why, tdd, benchmark-chec
 ## 새로 더한 스킬
 
 - push-back: 원본에 없다. 사용자가 한 말을 opus 와 sonnet 비평가가 따로 비평하고 종합한다. 모델 역할 `push-back critics` 를 `models.json`, `setup-zstack/scripts/sheet.awk`, setup-zstack 시트 예시에 함께 더했다.
+- maru-listing: 원본에 없다. 홈랩 서비스의 웹 UI 가 새로 생기거나 노출되면 maru 입점 여부를 사용자에게 묻게 한다. SessionStart hook 문구와 zzzinho-mode 의 `worker.md` 가 이 스킬을 가리킨다.
 
 ## 새로 더한 원칙
 
