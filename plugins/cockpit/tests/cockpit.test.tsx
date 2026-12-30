@@ -17,18 +17,21 @@ const USAGE: SessionUsage = {
 type Commands = { resources: string | null; git: string | null }
 
 /** Stands for the engine. `null` output is a command that fails. */
-function engine(on: On, usage: SessionUsage, commands: Commands) {
+function engine(on: On, usage: SessionUsage, commands: Commands, record?: object) {
   const runs: string[] = []
   const clock = mock.clock(on, { now: NOW })
   mock.env(on, { HOME: '/home/me' })
   on('session.id', () => ({ value: '0123456789ab' }))
-  on('session.model', () => ({ value: 'Opus 5.6' }))
+  on('session.model', () => ({ value: 'claude-opus-5-6' }))
   on('session.cwd', () => ({ value: '/home/me/code' }))
   on('session.surfaces', () => ({ value: ['terminal'] }))
   on('session.usage', () => ({ value: usage }))
   on('session.start', (_, e) => ({ cwd: e.cwd }))
-  on('classic.UserPromptSubmit', () => ({}))
   on('turn.complete', (_, e) => ({ text: e.answer }))
+  on('fs.read', (_, e) => {
+    if (!record || e.path !== '/home/me/.claude/sessions/4242.json') throw new Error(`no ${e.path}`)
+    return { value: JSON.stringify(record) }
+  })
   on('process.run', async (_, e) => {
     const name = e.argv[0] === 'git' ? 'git' : 'resources'
     runs.push(name)
@@ -50,7 +53,7 @@ function engine(on: On, usage: SessionUsage, commands: Commands) {
 const START = { cwd: '/', surface: 'terminal', isInteractive: true } as const
 const TURN = { answer: '', durationMs: 1, isAborted: false, turnId: 't', reason: 'answer' } as const
 const SITE = { plugin: 'cockpit', surface: 'terminal', component: 'StatusLine' } as const
-const FULL = { resources: '1.50 2.00\n', git: '## main...origin/main\n M a\n' }
+const FULL = { resources: '1.50 2.00 4242\n', git: '## main...origin/main\n M a\n' }
 const EMPTY: SessionUsage = { startedAt: 0, context: { window: 200_000 }, rateLimits: [] }
 
 const rows = [
@@ -68,7 +71,7 @@ const rows = [
   {
     name: 'fire from four cores',
     usage: EMPTY,
-    commands: { resources: '4.00 0.04\n', git: '## No commits yet on dev\n' },
+    commands: { resources: '4.00 0.04 4242\n', git: '## No commits yet on dev\n' },
     maxRows: 5,
     lines: [/🌿 dev$/, /^🔥 CPU 4\.0c RAM 0\.0G$/],
   },
@@ -100,7 +103,26 @@ for (const row of rows) {
   })
 }
 
-test('name, effort and hit ratio arrive with the session’s turns, a subagent’s left out', async ($, on) => {
+const names = [
+  { name: 'the name the person gave', record: { sessionId: '0123456789ab', name: 'dot', nameSource: 'user' }, shown: /^dot {2}/ },
+  { name: 'the ID when the engine made the name up', record: { sessionId: '0123456789ab', name: 'x', nameSource: 'auto' }, shown: /^01234567 {2}/ },
+  { name: 'the ID when the record is of another session', record: { sessionId: 'other', name: 'x', nameSource: 'user' }, shown: /^01234567 {2}/ },
+  { name: 'the ID without a record', record: undefined, shown: /^01234567 {2}/ },
+]
+
+for (const row of names) {
+  test(`loaded in a running session, it shows ${row.name}`, async ($, on) => {
+    const { clock } = engine(on, EMPTY, FULL, row.record)
+    await $.session.start(START)
+    await clock.advance(3000)
+
+    const ui = await $.ui.mount({ ...SITE, props: PROPS })
+    expect(await ui.find({ type: 'Text', text: row.shown })).toBeDefined()
+    await ui.unmount()
+  })
+}
+
+test('effort and hit ratio arrive with the session’s turns, a subagent’s left out', async ($, on) => {
   engine(on, EMPTY, FULL)
   on('turn.step', async function* (_, e) {
     return { turnId: e.turnId, index: e.index, answer: '', toolUses: [], stopReason: 'end_turn', usage: null }
@@ -113,7 +135,6 @@ test('name, effort and hit ratio arrive with the session’s turns, a subagent�
     model: 'm',
   }
   await $.session.start(START)
-  await $.classic.UserPromptSubmit({ prompt: 'hi', session_title: 'dot' })
   for (const [agentId, effort] of [[undefined, 'high'], ['a1', 'low']] as const) {
     const agent = agentId === undefined ? {} : { agentId }
     for await (const _ of $.turn.step({ turnId: 't', index: 0, model: 'm', messageCount: 1, effort, ...agent }));
@@ -122,7 +143,7 @@ test('name, effort and hit ratio arrive with the session’s turns, a subagent�
   await $.turn.complete({ ...TURN, agentId: 'a1', usage: { ...usage, cache_read_input_tokens: 0 } })
 
   const ui = await $.ui.mount({ ...SITE, props: PROPS })
-  expect(await ui.find({ type: 'Text', text: /^dot {2}🤖 Opus 5\.6 high / })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /🤖 Opus 5\.6 high / })).toBeDefined()
   expect(await ui.find({ type: 'Text', text: /^Hit 90%/ })).toBeDefined()
   await ui.unmount()
 })

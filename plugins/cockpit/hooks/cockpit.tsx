@@ -49,9 +49,22 @@ function parseGit(stdout: string): CockpitStatus['git'] {
   return branch === undefined ? null : { branch, isDirty: changes.length > 0 }
 }
 
-function parseResources(stdout: string): CockpitStatus['resources'] {
-  const match = /^([\d.]+) ([\d.]+)$/.exec(stdout.trim())
-  return match && { cores: Number(match[1]), gb: Number(match[2]) }
+function parseResources(stdout: string) {
+  const match = /^([\d.]+) ([\d.]+) (\d+)$/.exec(stdout.trim())
+  return match && { cores: Number(match[1]), gb: Number(match[2]), pid: Number(match[3]) }
+}
+
+// No API gives the session's name, and hooks carry it only at session start: a mod
+// loaded later reads the engine's own record. Undefined when that has no answer.
+async function readName($: EngineInterface, pid: number, id: string): Promise<string | null | undefined> {
+  try {
+    const dir = (await $.env.get('CLAUDE_CONFIG_DIR')) ?? `${await $.env.get('HOME')}/.claude`
+    const session = JSON.parse(await $.fs.read(`${dir}/sessions/${pid}.json`))
+    if (session.sessionId !== id) return undefined
+    return typeof session.name === 'string' && session.nameSource !== 'auto' ? session.name : null
+  } catch {
+    return undefined
+  }
 }
 
 let isRefreshing = false
@@ -62,14 +75,24 @@ async function refreshProcesses($: EngineInterface) {
   isRefreshing = true
   try {
     const script = `${$.plugin.root}/scripts/resources.sh`
-    const resources = parseResources(await run($, ['sh', script, await $.session.id()]))
+    const id = await $.session.id()
+    const resources = parseResources(await run($, ['sh', script, id]))
+    const name = resources ? await readName($, resources.pid, id) : undefined
     const git = parseGit(
       await run($, ['git', '--no-optional-locks', 'status', '--porcelain', '--branch', '--no-ahead-behind']),
     )
-    await put($, { resources, git })
+    await put($, { resources: resources && { cores: resources.cores, gb: resources.gb }, git, ...(name !== undefined && { name }) })
   } finally {
     isRefreshing = false
   }
+}
+
+// claude-opus-5-6 → Opus 5.6. Any other form is shown as it is.
+function modelLabel(model: string) {
+  const match = /^claude-([a-z]+)-(\d{1,2})(?:-(\d{1,2}))?(?![\d])/.exec(model)
+  if (!match) return model
+  const [, family = '', major, minor] = match
+  return `${family[0]?.toUpperCase()}${family.slice(1)} ${major}${minor ? `.${minor}` : ''}`
 }
 
 const level = (value: number, warn: number, alarm: number) =>
@@ -102,11 +125,6 @@ export const register: Register = on => {
     await put($, { name: e.session_title ?? null })
     if (e.source !== 'compact') await put($, { input: NO_INPUT })
     await refreshSession($)
-    return next(e)
-  })
-
-  on('classic.UserPromptSubmit', async ($, e, next) => {
-    await put($, { name: e.session_title ?? null })
     return next(e)
   })
 
@@ -181,7 +199,7 @@ export const register: Register = on => {
           <Text>
             🤖{' '}
             <Text color="magenta" bold>
-              {model}
+              {modelLabel(model)}
             </Text>
             {effort && <Text color="yellow"> {effort}</Text>}
           </Text>

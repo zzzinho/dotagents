@@ -1,5 +1,5 @@
 #!/bin/sh
-# Prints "<CPU cores> <memory GB>" of everything this session started locally:
+# Prints "<CPU cores> <memory GB> <claude pid>" for everything this session started locally:
 # descendants of the claude process ($PPID), plus detached ones that still carry
 # the session ID ($1) in their environment. Not counted: this script, other
 # sessions under the background daemon, and GUI apps the session merely opened.
@@ -24,5 +24,5 @@
     END {
       if (failed || !(root in parent)) exit
       for (pid in parent) if (owned(pid)) { cores += cpu[pid] / 100; gb += rss[pid] / 1048576 }
-      printf "%.2f %.2f\n", cores, gb
+      printf "%.2f %.2f %d\n", cores, gb, root
     }'

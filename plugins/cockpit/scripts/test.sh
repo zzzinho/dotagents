@@ -4,13 +4,16 @@
 dir=$(dirname "$0")
 fail=0
 export as_self='export SELF=$$; exec "$0" "$1" s1'
-as_claude='export ROOT=$$; "$0" -c "$as_self" "$0" "$1"; exit'
+as_claude='export ROOT=$$; echo "$ROOT"; "$0" -c "$as_self" "$0" "$1"; exit'
 
-# $1: 설명, $2: ps 표 (pid ppid %cpu rss_kb command, 비면 ps 실패), $3: 기대 출력 "<코어> <GB>"
+# $1: 설명, $2: ps 표 (pid ppid %cpu rss_kb command, 비면 ps 실패), $3: 기대 출력 "<코어> <GB>" (뒤에 ROOT 가 붙는다)
 check() {
   for shell in sh bash; do
     out=$(PATH="$dir/testdata/bin:$PATH" PS_TABLE="$2" sh -c "$as_claude" "$shell" "$dir/resources.sh")
-    [ "$out" = "$3" ] || { echo "FAIL: $1 ($shell, out=$out)"; fail=1; }
+    root=${out%%[!0-9]*}
+    want="$root${3:+
+$3 $root}"
+    [ "$out" = "$want" ] || { echo "FAIL: $1 ($shell, out=$out)"; fail=1; }
   done
 }
 

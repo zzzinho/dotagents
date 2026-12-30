@@ -1,6 +1,6 @@
 {
   "name": "cockpit",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "프롬프트 아래 3줄에 세션, 모델, 컨텍스트 바, git 브랜치, rate limit, 비용, 세션 CPU·메모리, 프롬프트 캐시를 보여주는 mod",
   "author": {
     "name": "zzzinho"
