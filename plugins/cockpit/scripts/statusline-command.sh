@@ -1,21 +1,51 @@
 #!/bin/sh
-input=$(cat)
+# Runs on every refresh in every session: avoid spawning processes.
+
+# Parse stdin once. @sh quotes each value, so eval only assigns.
+# s: missing, null and false become "", trailing newlines are dropped.
+eval "$(jq -rn '
+  def s(f): first((f // empty)?, "") | tostring | until(endswith("\n") | not; .[:-1]);
+  (try input catch {}) | @sh "
+  session_name=\(s(.session_name))
+  session_id=\(s(.session_id))
+  cwd=\(s(.workspace.current_dir // .cwd))
+  model_name=\(s(.model.display_name))
+  effort=\(s(.effort.level))
+  used_pct=\(s(.context_window.used_percentage))
+  ctx_used=\(s(.context_window.used_tokens))
+  ctx_max=\(s(.context_window.max_tokens))
+  lines_added=\(s(.cost.total_lines_added))
+  lines_removed=\(s(.cost.total_lines_removed))
+  total_cost=\(s(.cost.total_cost_usd))
+  five_h=\(s(.rate_limits.five_hour.used_percentage))
+  five_h_resets=\(s(.rate_limits.five_hour.resets_at))
+  seven_d=\(s(.rate_limits.seven_day.used_percentage))
+  seven_d_resets=\(s(.rate_limits.seven_day.resets_at))
+  pc_observed=\(s(.prompt_cache.caching_observed | tostring))
+  pc_warm=\(s(.prompt_cache.warm | tostring))
+  pc_ttl=\(s(.prompt_cache.ttl))
+  pc_expires=\(s(.prompt_cache.expires_at))
+  pc_hit=\(s(.prompt_cache.hit_ratio // empty | . * 100 | floor))
+  pc_misses=\(s(.prompt_cache.misses))
+  pc_cause=\(s(.prompt_cache.last_miss_cause.causes // empty | join(",")))
+  "' 2>/dev/null)"
 
 # Colors
-RESET='\033[0m'
-CYAN='\033[0;36m'
-YELLOW='\033[0;33m'
-GREEN='\033[0;32m'
-MAGENTA='\033[0;35m'
-RED='\033[0;31m'
-BOLD='\033[1m'
-DIM='\033[2m'
+ESC=$(printf '\033')
+RESET="${ESC}[0m"
+CYAN="${ESC}[0;36m"
+YELLOW="${ESC}[0;33m"
+GREEN="${ESC}[0;32m"
+MAGENTA="${ESC}[0;35m"
+RED="${ESC}[0;31m"
+BOLD="${ESC}[1m"
+DIM="${ESC}[2m"
 
 # Separator (spaces only, no pipe)
 SEP="  "
 
 # Seamless line bar: colored fill on a dim track (━━━━━━━━━━)
-# $1: percent, $2: width, $3: fill color
+# $1: percent, $2: width, $3: fill color. Sets $bar
 make_block_bar() {
   filled=$(( $1 * $2 / 100 ))
   fill=""
@@ -29,7 +59,7 @@ make_block_bar() {
     track="${track}━"
     i=$(( i + 1 ))
   done
-  printf '%s' "$3${fill}${RESET}${DIM}${track}${RESET}"
+  bar="$3${fill}${RESET}${DIM}${track}${RESET}"
 }
 
 # Format tokens always as K (50000 → 50K, 1000000 → 1000K)
@@ -65,8 +95,6 @@ fmt_dhm() {
 }
 
 # Session name or ID
-session_name=$(echo "$input" | jq -r '.session_name // empty')
-session_id=$(echo "$input" | jq -r '.session_id // empty')
 if [ -n "$session_name" ]; then
   session_label="$session_name"
 elif [ -n "$session_id" ]; then
@@ -74,9 +102,6 @@ elif [ -n "$session_id" ]; then
 else
   session_label=""
 fi
-
-# Working directory
-cwd=$(echo "$input" | jq -r '.workspace.current_dir // .cwd // empty')
 
 # Git branch + dirty status
 git_branch=""
@@ -88,37 +113,6 @@ if [ -n "$cwd" ] && command -v git >/dev/null 2>&1; then
     [ -n "$git_status" ] && git_dirty="*"
   fi
 fi
-
-# Model
-model_name=$(echo "$input" | jq -r '.model.display_name // empty')
-effort=$(echo "$input" | jq -r '.effort.level // empty')
-
-# Context usage
-used_pct=$(echo "$input" | jq -r '.context_window.used_percentage // empty')
-ctx_used=$(echo "$input" | jq -r '.context_window.used_tokens // empty')
-ctx_max=$(echo "$input" | jq -r '.context_window.max_tokens // empty')
-
-# Code changes
-lines_added=$(echo "$input" | jq -r '.cost.total_lines_added // empty')
-lines_removed=$(echo "$input" | jq -r '.cost.total_lines_removed // empty')
-
-# Cost
-total_cost=$(echo "$input" | jq -r '.cost.total_cost_usd // empty')
-
-# Rate limits
-five_h=$(echo "$input" | jq -r '.rate_limits.five_hour.used_percentage // empty')
-five_h_resets=$(echo "$input" | jq -r '.rate_limits.five_hour.resets_at // empty')
-seven_d=$(echo "$input" | jq -r '.rate_limits.seven_day.used_percentage // empty')
-seven_d_resets=$(echo "$input" | jq -r '.rate_limits.seven_day.resets_at // empty')
-
-# Prompt cache (warm/caching_observed are booleans, so `// empty` would drop false)
-pc_observed=$(echo "$input" | jq -r '.prompt_cache.caching_observed')
-pc_warm=$(echo "$input" | jq -r '.prompt_cache.warm')
-pc_ttl=$(echo "$input" | jq -r '.prompt_cache.ttl // empty')
-pc_expires=$(echo "$input" | jq -r '.prompt_cache.expires_at // empty')
-pc_hit=$(echo "$input" | jq -r '.prompt_cache.hit_ratio // empty | . * 100 | floor')
-pc_misses=$(echo "$input" | jq -r '.prompt_cache.misses // empty')
-pc_cause=$(echo "$input" | jq -r '.prompt_cache.last_miss_cause.causes // empty | join(",")')
 
 # Build output helpers
 line1=""
@@ -153,7 +147,7 @@ append_line3() {
 
 # Session
 if [ -n "$session_label" ]; then
-  append_line1 "$(printf '%b' "${CYAN}${BOLD}${session_label}${RESET}")"
+  append_line1 "${CYAN}${BOLD}${session_label}${RESET}"
 fi
 
 # Model + effort + context size
@@ -161,9 +155,9 @@ if [ -n "$model_name" ]; then
   [ -n "$effort" ] && model_name="${model_name}${RESET} ${YELLOW}${effort}"
   if [ -n "$ctx_max" ]; then
     ctx_size=$(fmt_ctx_size "$ctx_max")
-    append_line1 "$(printf '%b' "🤖 ${MAGENTA}${BOLD}${model_name}${RESET} ${DIM}(${ctx_size} context)${RESET}")"
+    append_line1 "🤖 ${MAGENTA}${BOLD}${model_name}${RESET} ${DIM}(${ctx_size} context)${RESET}"
   else
-    append_line1 "$(printf '%b' "🤖 ${MAGENTA}${BOLD}${model_name}${RESET}")"
+    append_line1 "🤖 ${MAGENTA}${BOLD}${model_name}${RESET}"
   fi
 fi
 
@@ -177,19 +171,22 @@ if [ -n "$used_pct" ]; then
   else
     ctx_color="$GREEN"
   fi
-  bar=$(make_block_bar "$used_int" 20 "$ctx_color")
+  make_block_bar "$used_int" 20 "$ctx_color"
   if [ -n "$ctx_used" ] && [ -n "$ctx_max" ]; then
     used_label="$(fmt_k "$ctx_used")/$(fmt_ctx_size "$ctx_max")"
-    append_line1 "$(printf '%b' "${bar} ${DIM}${used_label}${RESET}")"
+    append_line1 "${bar} ${DIM}${used_label}${RESET}"
   else
-    append_line1 "$(printf '%b' "${bar} ${DIM}${used_int}%${RESET}")"
+    append_line1 "${bar} ${DIM}${used_int}%${RESET}"
   fi
 fi
 
 # Working directory
 if [ -n "$cwd" ]; then
-  short_cwd=$(echo "$cwd" | sed "s|$HOME|~|")
-  append_line1 "$(printf '%b' "${YELLOW}${short_cwd}${RESET}")"
+  short_cwd=$cwd
+  case $cwd in
+    *"$HOME"*) short_cwd="${cwd%%"$HOME"*}~${cwd#*"$HOME"}" ;;
+  esac
+  append_line1 "${YELLOW}${short_cwd}${RESET}"
 fi
 
 # Git branch + code changes
@@ -200,7 +197,7 @@ if [ -n "$git_branch" ]; then
     removed="${lines_removed:-0}"
     changes=" ${DIM}(${RESET}${GREEN}+${added}${RESET} ${RED}-${removed}${RESET}${DIM})${RESET}"
   fi
-  append_line1 "$(printf '%b' "🌿 ${GREEN}${git_branch}${git_dirty}${RESET}${changes}")"
+  append_line1 "🌿 ${GREEN}${git_branch}${git_dirty}${RESET}${changes}"
 fi
 
 # --- Line 2: Usage ---
@@ -215,13 +212,13 @@ if [ -n "$five_h" ]; then
   else
     five_color="$GREEN"; five_icon="🔋"
   fi
-  bar=$(make_block_bar "$five_int" 12 "$five_color")
+  make_block_bar "$five_int" 12 "$five_color"
   reset_label=""
   if [ -n "$five_h_resets" ]; then
     reset_ts=$(fmt_hm "$five_h_resets")
     [ -n "$reset_ts" ] && reset_label=" ${DIM}→${reset_ts}${RESET}"
   fi
-  append_line2 "$(printf '%b' "${five_icon} ${CYAN}5h${RESET} ${bar} ${five_color}${five_int}%${RESET}${reset_label}")"
+  append_line2 "${five_icon} ${CYAN}5h${RESET} ${bar} ${five_color}${five_int}%${RESET}${reset_label}"
 fi
 if [ -n "$seven_d" ]; then
   seven_int=$(printf '%.0f' "$seven_d")
@@ -232,34 +229,34 @@ if [ -n "$seven_d" ]; then
   else
     seven_color="$GREEN"
   fi
-  bar=$(make_block_bar "$seven_int" 12 "$seven_color")
+  make_block_bar "$seven_int" 12 "$seven_color"
   reset_label=""
   if [ -n "$seven_d_resets" ]; then
     reset_ts=$(fmt_dhm "$seven_d_resets")
     [ -n "$reset_ts" ] && reset_label=" ${DIM}→${reset_ts}${RESET}"
   fi
-  append_line2 "$(printf '%b' "${CYAN}7d${RESET} ${bar} ${seven_color}${seven_int}%${RESET}${reset_label}")"
+  append_line2 "${CYAN}7d${RESET} ${bar} ${seven_color}${seven_int}%${RESET}${reset_label}"
 fi
 
 # Cost
 if [ -n "$total_cost" ]; then
-  append_line2 "$(printf '%b' "${CYAN}Cost${RESET} ${YELLOW}\$$(printf '%.2f' "$total_cost")${RESET}")"
+  append_line2 "${CYAN}Cost${RESET} ${YELLOW}\$$(printf '%.2f' "$total_cost")${RESET}"
 fi
 
-# --- Line 3: Prompt cache ---
+# --- Line 3: Prompt cache, session resources ---
 
 # State: off / warm (TTL, expiry) / cold
 if [ "$pc_observed" = "false" ]; then
-  append_line3 "$(printf '%b' "🧊 ${CYAN}Cache${RESET} ${DIM}off${RESET}")"
+  append_line3 "🧊 ${CYAN}Cache${RESET} ${DIM}off${RESET}"
 elif [ "$pc_warm" = "true" ]; then
   expiry=""
   if [ -n "$pc_expires" ]; then
     expires_ts=$(fmt_hm "$pc_expires")
     [ -n "$expires_ts" ] && expiry=" ${DIM}→${expires_ts}${RESET}"
   fi
-  append_line3 "$(printf '%b' "🧊 ${CYAN}Cache${RESET} ${GREEN}warm${RESET} ${DIM}${pc_ttl}${RESET}${expiry}")"
+  append_line3 "🧊 ${CYAN}Cache${RESET} ${GREEN}warm${RESET} ${DIM}${pc_ttl}${RESET}${expiry}"
 elif [ "$pc_warm" = "false" ]; then
-  append_line3 "$(printf '%b' "🧊 ${CYAN}Cache${RESET} ${YELLOW}cold${RESET}")"
+  append_line3 "🧊 ${CYAN}Cache${RESET} ${YELLOW}cold${RESET}"
 fi
 
 # Hit ratio
@@ -271,19 +268,50 @@ if [ -n "$pc_hit" ]; then
   else
     hit_color="$RED"
   fi
-  append_line3 "$(printf '%b' "${CYAN}Hit${RESET} ${hit_color}${pc_hit}%${RESET}")"
+  append_line3 "${CYAN}Hit${RESET} ${hit_color}${pc_hit}%${RESET}"
 fi
 
 # Misses + last cause
 if [ -n "$pc_misses" ] && [ "$pc_misses" -gt 0 ]; then
   cause=""
   [ -n "$pc_cause" ] && cause=" ${DIM}(${pc_cause})${RESET}"
-  append_line3 "$(printf '%b' "${CYAN}Miss${RESET} ${RED}${pc_misses}${RESET}${cause}")"
+  append_line3 "${CYAN}Miss${RESET} ${RED}${pc_misses}${RESET}${cause}"
 fi
+
+# CPU cores and memory of everything this session started locally: descendants
+# of the claude process ($PPID), plus detached ones that still carry the session
+# ID in their environment. Not counted: this script, other sessions under the
+# background daemon, and GUI apps the session merely opened.
+# Prints nothing if ps fails or lacks $PPID.
+resources=$({ ps -axEww -o pid=,ppid=,%cpu=,rss=,command= 2>/dev/null || echo failed; } |
+  LC_ALL=C awk -v root="$PPID" -v self="$$" -v sid="$session_id" -v dim="$DIM" -v cyan="$CYAN" -v green="$GREEN" -v yellow="$YELLOW" -v red="$RED" -v reset="$RESET" '
+    function owned(p,  tagged, gui) {
+      for (; p > 1 && p in parent && !(p in daemon); p = parent[p]) {
+        if (p == self) return 0
+        if (p == root) return 1
+        if (p in tag) tagged = 1
+        if (p in app) gui = 1
+      }
+      return tagged && !gui
+    }
+    $1 == "failed" { failed = 1; exit }
+    { parent[$1] = $2; cpu[$1] = $3; rss[$1] = $4 }
+    sid != "" && index($0, " CLAUDE_CODE_SESSION_ID=" sid) { tag[$1] }
+    $5 ~ /claude$/ && $6 == "daemon" { daemon[$1] }
+    $5 ~ /^\/Applications\// && /^[ 0-9.]+\/Applications\/[^\/]*\.app\/Contents\/(MacOS|Frameworks)\// { app[$1] }
+    END {
+      if (failed || !(root in parent)) exit
+      for (pid in parent) if (owned(pid)) { cores += cpu[pid] / 100; gb += rss[pid] / 1048576 }
+      color = cores >= 4 ? red : cores >= 1 ? yellow : green
+      icon = cores >= 4 ? "🔥" : "💻"
+      printf "%s %sProc%s %s%.1fc%s %s%.1fG%s", icon, cyan, reset, color, cores, reset, dim, gb, reset
+    }')
+[ -n "$resources" ] && append_line3 "$resources"
 
 # Output: non-empty lines, newline-separated
 out=""
 for l in "$line1" "$line2" "$line3"; do
-  [ -n "$l" ] && out="${out:+${out}\n}${l}"
+  [ -n "$l" ] && out="${out:+${out}
+}${l}"
 done
-printf '%b' "$out"
+printf '%s' "$out"

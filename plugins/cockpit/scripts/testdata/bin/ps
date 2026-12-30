@@ -1,0 +1,4 @@
+#!/bin/sh
+# test.sh 가 PATH 앞에 두는 가짜 ps. $PS_TABLE 을 출력하고, 비어 있으면 실패한다.
+[ -n "$PS_TABLE" ] || exit 1
+printf '%s\n' "$PS_TABLE" | sed "s/ROOT/$ROOT/g; s/SELF/$SELF/g"
