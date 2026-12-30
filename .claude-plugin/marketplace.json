@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "cockpit",
-      "description": "세션, 모델, 컨텍스트 바, git 브랜치, rate limit, 비용, 프롬프트 캐시를 보여주는 3줄 statusline",
+      "description": "프롬프트 아래 3줄에 세션, 모델, 컨텍스트 바, git 브랜치, rate limit, 비용, 세션 CPU·메모리, 프롬프트 캐시를 보여주는 mod",
       "source": "./plugins/cockpit",
       "category": "productivity"
     },
