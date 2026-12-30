@@ -8,6 +8,7 @@
 - 모델: 서브에이전트에 fable 을 쓰지 않는다. `strongest` 등급은 opus, `panel` 은 opus·sonnet·haiku 다. zstack 에이전트 넷의 기본 모델을 `model: opus` 로 정했다. 그래서 `inherit-parent`·`auto` 는 부모 모델이 아니라 opus 로 돈다.
 - Claude Code 전용으로 줄였다. 다른 런타임(Codex, Copilot, Muse, Antigravity, Vibe, Pi, OMP, Grok, Kimi, MiniMax, OpenCode 등)용 파일·hook·매핑 문서와 안내를 지웠다. Pi 용 `lib/` 도 지웠다.
 - 문서는 한국어로 옮겼다. `skills/statechart/scripts/test/**/report.md` 는 테스트 기대값이라 영어 그대로 둔다.
+- 과한 테스트 방지: test-behavior-not-implementation 에 보호 코드를 실제로 없애 보는 확인을, thermo-nuclear-code-quality-review 와 `worker.md` 에 겹치는 테스트 지적을 더했다.
 
 ## 사용자가 다듬은 스킬
 
@@ -35,7 +36,7 @@ architect, deslop, swarm, arena, blast-radius, correct, why, tdd, benchmark-chec
 ## 새로 더한 원칙
 
 - single-responsibility-open-closed: 원본에 없다. 코드를 쓰거나 고칠 때 항상 SRP 와 OCP 를 만족하게 하는 사용자 규칙이다. zzzinho-mode Principles 의 Architecture 묶음에 넣었다.
-- table-driven-tests-as-documentation: 원본에 없다. 테스트는 test table 로 쓰고, 테스트 대상마다 성공과 실패를 갖추고, 설명서처럼 읽히게 하고, 중복되거나 과도한 행 없이 가볍게 유지하는 사용자 규칙이다. zzzinho-mode Principles 의 Verification 묶음에 넣었다.
+- table-driven-tests-as-documentation: 원본에 없다. 테스트는 test table 로 쓰고, 테스트 대상마다 성공과 실패를 갖추고, 설명서처럼 읽히게 하고, 중복되거나 느리거나 과도한 테스트 없이 가볍게 유지하는 사용자 규칙이다. zzzinho-mode Principles 의 Verification 묶음에 넣었다.
 
 ## 새로 더한 플레이북
 
