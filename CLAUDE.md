@@ -6,7 +6,7 @@
 
 - `.claude-plugin/marketplace.json` — 마켓플레이스 목록
 - `plugins/<name>/.claude-plugin/plugin.json` — 플러그인 manifest
-- `plugins/cockpit/scripts/statusline-command.sh` — `~/.claude/settings.json` 의 `statusLine` 이 이 경로를 직접 실행한다. 옮기거나 이름을 바꾸면 settings 도 같이 고칠 것.
+- `plugins/cockpit/` — 프롬프트 아래 3줄을 그리는 mod (`hooks/cockpit.tsx`). `statusLine` 설정은 쓰지 않는다. `scripts/resources.sh` 는 세션 프로세스의 CPU·메모리 숫자만 출력한다. `ps` 원문에는 환경변수의 비밀 값이 있으니 mod 나 로그로 내보내지 않는다.
 - `plugins/agents/agents/*.md` — 서브에이전트. `agents:<name>` 으로 로드된다. `~/.claude/agents` 는 쓰지 않는다.
 - `plugins/*/agents/*.md` — 모든 플러그인의 에이전트 정의는 frontmatter 에 `model` 을 `opus`·`sonnet`·`haiku` 중 하나로 명시한다. `inherit` 와 fable 은 쓰지 않는다. 그래야 `model` 을 넘기지 않는 호출이 부모 세션 모델(fable 일 수 있다)로 돌지 않는다. `scripts/test.sh` 가 검사하고 `dotagents:update` 의 `ship.sh` 가 push 전에 돌린다.
 - `plugins/vault/` — vault 관련은 전부 여기. `skills/vault/SKILL.md` 는 `vault:vault` 스킬, `agents/vault-writer.md` 는 `vault:vault-writer` 에이전트. `~/.claude/skills` 에는 claude.ai 동기화 스킬(`synced/`)만 둔다.
@@ -23,6 +23,8 @@
 claude plugin validate .
 claude plugin validate plugins/<name>
 sh scripts/test.sh
+sh plugins/cockpit/scripts/test.sh
+claude plugin test plugins/cockpit
 ```
 
 README·아이콘 경고는 공식 디렉토리 제출용이라 무시한다.
@@ -45,4 +47,4 @@ README·아이콘 경고는 공식 디렉토리 제출용이라 무시한다.
   - manifest: 플러그인 루트 `plugin.json`. `skills/`, `agents/*.md`, `rules/`, `hooks.json`, `mcp_config.json`.
   - `agents/*.md` 의 `tools` 는 Antigravity 도구 이름이다. Claude 도구 이름(`Read`, `Edit` …)을 그대로 두면 subagent 가 멈출 수 있다고 문서에 경고돼 있다.
   - 워크스페이스의 `.agents/` 를 읽으므로 Codex 용 `.agents/plugins/` 와 경로가 겹친다.
-- statusline 은 도구마다 자기 settings 에서 설정하므로 공유 대상이 아니다.
+- cockpit 은 Claude Code 의 mod API 에 묶여 있으므로 공유 대상이 아니다.

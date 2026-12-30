@@ -1,9 +1,10 @@
 {
   "name": "cockpit",
-  "version": "1.0.0",
-  "description": "세션, 모델, 컨텍스트 바, git 브랜치, rate limit, 비용, 세션 CPU·메모리, 프롬프트 캐시를 보여주는 3줄 statusline",
+  "version": "2.0.0",
+  "description": "프롬프트 아래 3줄에 세션, 모델, 컨텍스트 바, git 브랜치, rate limit, 비용, 세션 CPU·메모리, 프롬프트 캐시를 보여주는 mod",
   "author": {
     "name": "zzzinho"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "types": "./types/index.d.ts"
 }
