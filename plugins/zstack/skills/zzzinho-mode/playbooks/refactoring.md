@@ -13,6 +13,7 @@
 5. 동작을 보존하는 작은 단계로 옮기고, 매 단계 고정이 green 을 유지하게 한다. API 를 바꾸면 같은 차례에 모든 호출자를 옮기고 옛 API 를 지운다(**principle-migrate-callers-then-delete-legacy-apis**). 호환성 shim 도, 옛 경로와 새 경로의 병행도 없다. 이름 바꾸기는 모두 실제 파일에서 확인한다. 이름 바꾸기는 문자열, 문장, 역참조 속의 사용처를 조용히 놓친다. 구조를 옮기는 수정은 설정한 refactoring 모델(기본값은 zzzinho-mode 의 Models 섹션)을 쓰는 서브에이전트에 구체적인 범위(파일 경로, 옮기는 이름, 지켜야 할 동작)와 함께 위임한다. 각 서브에이전트의 추론 수준은 Subagents 섹션에 따라 일에 맞게 고른다.
 6. "컴파일된다" 가 아니라 실제 산출물에서 동작이 그대로임을 증명한다(**principle-prove-it-works**). 큰 변경이면 동등성 검사를 돌린다. 옛 출력과 새 출력을 diff 하는 스크립트, 기록한 baseline 을 새 코드에 재생하기, 관련 드라이버 스킬로 맞는 surface 에서 smoke 실행.
 7. 변경이 남길 가치가 있는지 확인한다. 성공 척도는 읽는 사람의 부담 감소다(**principle-minimize-reader-load**). diff 가 어디서도 읽는 부담을 줄이지 않으면 되돌린다.
-8. 작고 순서 있는 commit 들로 rebase 한다. 빼기 commit, 그다음 모양 바꾸기, 그다음 후속 정리. **sequence-verifiable-units** 원칙 스킬로 나눠 동작을 보존하는 조각마다 green 을 유지한 뒤 다음으로 간다. **Opening a PR** 를 실행한다.
+8. 이 리팩터링 때문에 쓴 고정 테스트를 정리한다. 다른 테스트가 못 잡는 결함을 잡는 것만 기존 table 의 행으로 합치고 나머지는 지운다(**principle-table-driven-tests-as-documentation**). 리팩터링 전부터 있던 테스트는 대상이 아니다.
+9. 작고 순서 있는 commit 들로 rebase 한다. 빼기 commit, 그다음 모양 바꾸기, 그다음 후속 정리. **sequence-verifiable-units** 원칙 스킬로 나눠 동작을 보존하는 조각마다 green 을 유지한 뒤 다음으로 간다. **Opening a PR** 를 실행한다.
 
 **답변:** 바뀐 구조, 기준으로 삼은 고정, 동등성 증명, 읽는 부담의 변화, 출시한 것과 되돌린 것. 새 동작은 없다.
