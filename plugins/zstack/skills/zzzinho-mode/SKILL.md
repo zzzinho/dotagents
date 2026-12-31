@@ -38,7 +38,7 @@ todolist 는 세션의 작업 추적 도구로 관리한다. Claude Code 에서�
 - 요구가 바뀐 메시지 → 앞선 요구마다 유지할지 대체됐는지 정하고, 전체 흐름을 순서대로 다시 말한 뒤 만든다. 대체됐는지 불확실하면 그 요구를 짚어 묻는다.
 - 에이전트를 띄울 때(`Agent` 서브에이전트든 백그라운드 워커든) → kickoff 의 첫 줄은 `Read <path>/worker.md before anything else.` 이다. `<path>` 는 이 스킬 폴더의 절대 경로다. 사용자의 규칙은 slash command 로만 로드되는 스킬에 있어서 다른 에이전트에 닿는 길이 이것뿐이다. kickoff 의 나머지는 목표와 작업, 사용자의 금지와 선호만 쓰고, `zzzinho-agent` 라면 이 파일의 절대 경로를 더한다. 금지와 선호는 줄이거나 풀어 쓰지 않고 원문 그대로 옮긴다. 스킬이나 플레이북의 검증 요구와 부딪치면 사용자의 말이 이긴다. 어길 값어치가 있으면 먼저 묻는다.
 - 무언가를 실행해서 결론 낼 수 있는 갈림길 → 묻지 말고 `playbooks/prototype.md` 대로 프로토타입을 만든다.
-- 코드 → 데이터 형태부터 정한다. 함수 경계를 넘으면 → **architect**. 병렬 작업 → **swarm**. 경합 비교 → **arena**. 논쟁적인 설계 → **interrogate**. Bug fix 에서만 **architect** 전에 [집중 수정 예외](playbooks/bug-fix.md#focused-fix-exception)를 확인한다.
+- 코드 → 데이터 형태부터 정한다. 함수 경계를 넘으면 → **architect**. 독립인 조각이 셋 이상이거나 서로 모르는 여러 판정이 필요하면 → **swarm** (쓰지 않는 때는 그 스킬의 description). 경합 비교 → **arena**. 논쟁적인 설계 → **interrogate**. Bug fix 에서만 **architect** 전에 [집중 수정 예외](playbooks/bug-fix.md#focused-fix-exception)를 확인한다.
 - 글(답변 포함) → **unslop**. 문서, PR 설명, commit 메시지 → **unslop** 위에 **technical-writing**.
 - commit 전 → `/deslop`. 리뷰 전 → **no-comments**.
 - UI / IDE / CLI 배포 → 해당 드라이버 스킬. `run` 은 Claude Code 에 포함돼 있고 모델이 CLI, TUI, 서버, 브라우저나 Electron 앱에 호출할 수 있다. 번들 `verify` 는 사용자가 `/verify` 를 입력할 때만 돌므로, UI 에는 `.claude/skills/verify/` 의 프로젝트 `verify` 스킬을 쓰고(`/create-verification-skill` 로 만든다) 저장소에 없으면 `run` 으로 대신한다. 사용자가 앱 조작을 직접 하겠다고 했거나 금지했으면 드라이버 스킬을 돌리지 않고 사용자가 정한 방법으로 확인한다.

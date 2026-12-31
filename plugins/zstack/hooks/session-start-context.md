@@ -12,6 +12,8 @@
 
 의도가 이미 구체적이면 그 스킬로 바로 들어간다: `zstack:tdd`, `zstack:architect`, `zstack:how`, `zstack:why`, `zstack:arena`, `zstack:interrogate`.
 
+사용자가 부르지 않아도, 독립인 큰 조각이 셋 이상이거나 서로 모르는 여러 판정이 필요하면 `zstack:swarm` 을 쓴다.
+
 작업 크기와 상관없이, 홈랩 서비스의 웹 UI(관리자 페이지 포함)를 새로 만들거나 새 주소로 노출하면 `zstack:maru-listing` 스킬을 호출한다. maru 에 카드를 둘지는 스스로 정하지 않고 사용자에게 묻는다.
 
 사용자 지시(CLAUDE.md, AGENTS.md, 직접 요청)가 우선한다. superpowers 같은 다른 세션 시작 지시도 그대로 적용된다. 그 스킬 검사는 전처럼 돌고, 작업이 위 기준에 해당하면 구현은 zzzinho-mode 를 거친다.
