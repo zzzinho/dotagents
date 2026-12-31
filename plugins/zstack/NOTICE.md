@@ -9,6 +9,8 @@
 - Claude Code 전용으로 줄였다. 다른 런타임(Codex, Copilot, Muse, Antigravity, Vibe, Pi, OMP, Grok, Kimi, MiniMax, OpenCode 등)용 파일·hook·매핑 문서와 안내를 지웠다. Pi 용 `lib/` 도 지웠다.
 - 문서는 한국어로 옮겼다. `skills/statechart/scripts/test/**/report.md` 는 테스트 기대값이라 영어 그대로 둔다.
 - 과한 테스트 방지: test-behavior-not-implementation 에 보호 코드를 실제로 없애 보는 확인을, thermo-nuclear-code-quality-review 와 `worker.md` 에 겹치는 테스트 지적을 더했다. Refactoring 플레이북에는 리팩터링 때문에 쓴 고정 테스트를 끝에 정리하는 단계를 더했다.
+- 원칙과 플레이북 구분: 규칙을 원칙, 플레이북, 참고 자료 가운데 어디에 둘지 정하는 기준을 Authoring a skill 플레이북에 적었다. 여러 플레이북에 되풀이되던 "도움이 될지도 모르는" 변경 규칙은 laziness-protocol 로, "Inconclusive" 규칙은 prove-it-works 로 모았다. Bug fix 는 fix-root-causes 를, Perf issue 는 explain-the-number 를 가리킨다.
+- PR 제목·본문 규칙은 Opening a PR 플레이북에만 둔다. `worker.md` 는 그 파일을 가리킨다.
 
 ## 사용자가 다듬은 스킬
 
@@ -40,4 +42,4 @@ architect, deslop, swarm, arena, blast-radius, correct, why, tdd, benchmark-chec
 
 ## 새로 더한 플레이북
 
-- infra: 원본에 없다. `agents` 플러그인의 infra·ops 에이전트 규칙(레이어 판별, 의존성 순서, GitOps 원칙, 작업 컨벤션, 보고 양식)을 zzzinho-mode 플레이북으로 옮겼다. 사용자가 인프라 작업 중 내린 지시를 더했다.
+- infra: 원본에 없다. `agents` 플러그인의 infra·ops 에이전트 규칙(레이어 판별, 의존성 순서, GitOps 원칙, 작업 컨벤션, 보고 양식)을 zzzinho-mode 플레이북으로 옮겼다. 사용자가 인프라 작업 중 내린 지시를 더했다. 레이어 판별, 의존성 순서, 파일 컨벤션은 `zzzinho-mode/references/infra.md` 에 있고 플레이북의 단계가 가리킨다.
