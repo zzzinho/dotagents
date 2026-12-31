@@ -36,7 +36,7 @@ architect, deslop, swarm, arena, blast-radius, correct, why, tdd, benchmark-chec
 ## 새로 더한 원칙
 
 - single-responsibility-open-closed: 원본에 없다. 코드를 쓰거나 고칠 때 항상 SRP 와 OCP 를 만족하게 하는 사용자 규칙이다. zzzinho-mode Principles 의 Architecture 묶음에 넣었다.
-- table-driven-tests-as-documentation: 원본에 없다. 테스트는 test table 로 쓰고, 테스트 대상마다 성공과 실패를 갖추고, 설명서처럼 읽히게 하고, 중복되거나 느리거나 과도한 테스트 없이 가볍게 유지하는 사용자 규칙이다. zzzinho-mode Principles 의 Verification 묶음에 넣었다.
+- table-driven-tests-as-documentation: 원본에 없다. 테스트는 test table 로 쓰고, 테스트 대상마다 성공과 실패를 갖추고, 설명서처럼 읽히게 하고, 중복되거나 느리거나 과도한 테스트 없이 가볍게 유지하는 사용자 규칙이다. zzzinho-mode Principles 의 Verification 묶음에 넣었다. `agents` 플러그인의 go-expert·swift-expert 에 있던 테스트 작성 규칙을 이리로 합쳤고, 두 에이전트는 frontmatter 의 `skills` 로 이 원칙과 test-behavior-not-implementation 을 읽는다.
 
 ## 새로 더한 플레이북
 
